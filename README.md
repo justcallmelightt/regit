@@ -5,9 +5,11 @@ An interactive GitHub year-in-review prototype by Lightframe.
 ## Run
 
 ```sh
+npm install
+npm run dev
 ```
 
-Open http://localhost:3000. Choose **Explore the demo story** for the complete landing-to-ending flow. All story numbers are labelled sample data; entering a username currently changes only the greeting. Shared links and exported images are explicitly marked as demos. No GitHub token or user data is collected.
+Open http://localhost:3000. Choose **샘플 결산 먼저 보기** for the complete landing-to-ending flow. All story numbers are sample data; entering a username currently changes only the greeting. Shared links and exported images are explicitly marked as demos. No GitHub token or user data is collected.
 
 ## Architecture
 
