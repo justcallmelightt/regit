@@ -212,3 +212,5 @@
 .contribution-span i{display:block;width:27px;height:1px;background:#9b9b9b}
 .contribution-source{font-size:10px;font-weight:700;letter-spacing:.1em;color:#868686;white-space:nowrap}
 @media(max-width:700px){.contribution-notes{flex-wrap:wrap;gap:8px 12px;margin-top:15px}.contribution-days{font-size:12px}.contribution-days strong{font-size:16px}.contribution-span{order:3;width:100%;font-size:11px;gap:8px}.contribution-span b{font-size:12px}.contribution-span i{width:17px}.contribution-source{font-size:9px}}
+.scene-streak .streak-dots span,.scene-streak .streak-dots span:last-child{background:var(--heat-color,#40c463)}
+.scene-comeback .comeback-timeline .comeback-mark{background:var(--heat-color,#40c463);border-color:var(--heat-color,#40c463)}
