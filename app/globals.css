@@ -127,7 +127,12 @@
 /* Final recap: give the measured values their own typographic weight. */
 .scene-final .final-stats{gap:clamp(24px,5vw,80px);margin:54px 0 30px}
 .scene-final .final-stats strong{font-size:clamp(44px,5.2vw,78px);font-weight:650;line-height:1.08}
-.scene-final .final-stats span{font-size:11px;font-weight:550;letter-spacing:.08em}
+.scene-final .final-stats div>span{font-size:11px;font-weight:550;letter-spacing:.08em}
+.scene-final .final-stats strong span{font-size:inherit;font-weight:inherit;letter-spacing:inherit;color:inherit}
 .scene-final .final-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(13px,1.4vw,18px);line-height:1.55;letter-spacing:-.02em;white-space:pre-wrap;color:#aaa;margin:0 0 26px}
 .scene-final .final-code span{color:#eee}
 @media(max-width:560px){.scene-final .final-stats{gap:18px;flex-wrap:wrap}.scene-final .final-stats strong{font-size:clamp(38px,10vw,55px)}}
+
+.scene-final .final-list-code{margin:48px 0 28px}
+.scene-final .final-list-code .final-stats{margin:10px 0 10px 2ch}
+.scene-final .final-list-code .final-code{margin:0;color:#aaa}
