@@ -32,6 +32,8 @@
 .story:has(.scene-streak){background:#ebebeb}
 .story:has(.scene-streak) .story-header,.story:has(.scene-streak) .story-controls{color:var(--ink)}
 
+
+
 /* The two color chapters mark a return and the tools behind the work. */
 .scene-comeback,.scene-stack{background:#2448e8;color:#fff}
 .scene-comeback .scene-inner,.scene-stack .scene-inner{width:min(100% - 64px,1120px)}
@@ -164,3 +166,40 @@
 .scene-final .final-list-code{margin:48px 0 28px}
 .scene-final .final-list-code .final-stats{margin:10px 0 10px 2ch}
 .scene-final .final-list-code .final-code{margin:0;color:#aaa}
+
+/* Tech chapter: moving color strips from Lightframe's own technology section. */
+.scene-stack,.story:has(.scene-stack){background:#ffdc58;color:#000}
+.scene-stack .scene-inner{display:block;width:100%;max-width:none}
+.scene-stack .scene-overline,.scene-stack .stack-heading,.scene-stack .data-footnote,.tech-flow-detail{margin-left:max(28px,calc((100% - 1120px)/2));margin-right:max(28px,calc((100% - 1120px)/2))}
+.scene-stack .scene-overline{color:#383014;margin-bottom:12px}
+.scene-stack .stack-heading{font-size:clamp(42px,5.6vw,90px)!important;font-weight:650!important;line-height:1!important;letter-spacing:-.055em!important;margin-top:0!important;margin-bottom:32px!important}
+.scene-stack .stack-heading{margin-left:max(28px,calc((100% - 1120px)/2))!important;margin-right:max(28px,calc((100% - 1120px)/2))!important;width:auto}
+.scene-stack .stack-heading em{color:#000!important;font-weight:400!important}
+.tech-flow{display:grid;gap:8px;width:100%;overflow:hidden;margin:0}
+.tech-flow-lane{width:100%;overflow:hidden}
+.tech-flow-track{display:flex;gap:8px;width:max-content;animation:tech-flow-move var(--tech-duration) linear infinite;animation-direction:var(--tech-direction);will-change:transform}
+.tech-flow-set{display:flex;gap:8px;flex:none}
+.tech-flow-tile{display:flex;align-items:center;justify-content:space-between;gap:28px;min-width:clamp(190px,25vw,380px);height:clamp(68px,10vh,92px);padding:0 25px;border:0;border-radius:0;background:var(--tech-color);color:var(--tech-ink);text-align:left;box-shadow:none;transition:filter .16s,transform .16s}
+.tech-flow-tile span{font-size:clamp(26px,3vw,46px);font-weight:680;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.tech-flow-tile small{font-size:10px;font-weight:650;white-space:nowrap;opacity:.75;align-self:flex-end;margin-bottom:16px}
+.tech-flow:hover .tech-flow-track,.tech-flow:focus-within .tech-flow-track{animation-play-state:paused}
+.tech-flow-tile:hover,.tech-flow-tile:focus-visible{filter:brightness(1.14);z-index:2}
+.tech-flow-tile:active{transform:scale(.975);filter:brightness(.85)}
+.tech-flow-tile[aria-pressed=true]{outline:3px solid #000;outline-offset:-5px}
+.tech-flow-detail{min-height:20px;margin-top:18px;font-size:13px;font-weight:650;letter-spacing:-.01em}
+.scene-stack .data-footnote{font-size:10px;color:#57491d;margin-top:18px;max-width:800px}
+.story:has(.scene-stack) .story-header,.story:has(.scene-stack) .story-controls{color:#000}
+.story:has(.scene-stack) .story-progress button span{background:#0004}
+.story:has(.scene-stack) .story-progress button .filled{background:#000}
+.story:has(.scene-stack) .drag-hint{color:#463c20}
+@keyframes tech-flow-move{to{transform:translate3d(calc(-50% - 4px),0,0)}}
+
+/* The graph receives GitHub's daily colors; activity crosses the year by week. */
+.scene-contributions .contribution-field{position:relative;isolation:isolate;overflow:hidden;background:#fff;padding:12px;border-radius:3px}
+.scene-contributions .contribution-field span:not(.heatmap-empty){background:var(--heat-color,#ebedf0);animation:none}
+.scene-contributions .contribution-field span[data-active=true]{animation:heatmap-arrive .48s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--wave-delay)}
+.scene-contributions .contribution-field::after{content:"";position:absolute;z-index:2;inset:0 auto 0 -22%;width:22%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.64),transparent);mix-blend-mode:screen;pointer-events:none;animation:heatmap-scan 6.8s linear infinite}
+@keyframes heatmap-arrive{0%{transform:scale(.35);opacity:.15;background:#ebedf0}65%{transform:scale(1.16);opacity:1}100%{transform:scale(1);opacity:1;background:var(--heat-color)}}
+@keyframes heatmap-scan{0%,15%{transform:translateX(0)}42%,100%{transform:translateX(560%)}}
+@media(max-width:700px){.scene-stack .scene-overline,.scene-stack .stack-heading,.scene-stack .data-footnote,.tech-flow-detail{margin-left:22px;margin-right:22px}.scene-stack .stack-heading{font-size:clamp(46px,9vw,68px)!important;margin-left:22px!important;margin-right:22px!important;margin-bottom:24px!important}.tech-flow-tile{min-width:185px;height:64px;padding:0 16px;gap:12px}.tech-flow-tile span{font-size:25px}.tech-flow-tile small{font-size:9px;margin-bottom:12px}.tech-flow-detail{font-size:11px}.scene-stack .data-footnote{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.tech-flow-track,.scene-contributions .contribution-field span[data-active=true],.scene-contributions .contribution-field::after{animation:none!important}.tech-flow-lane{overflow-x:auto}.tech-flow-track{transform:none!important}}

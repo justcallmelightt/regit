@@ -9,7 +9,7 @@ const query = `query YearRecap($login: String!, $from: DateTime!, $to: DateTime!
     contributionsCollection(from: $from, to: $to) {
       contributionCalendar {
         totalContributions
-        weeks { contributionDays { date contributionCount } }
+        weeks { contributionDays { date contributionCount color } }
       }
       commitContributionsByRepository(maxRepositories: 20) {
         contributions { totalCount }
@@ -45,4 +45,4 @@ async function fetchRecap(login:string,year:number):Promise<Recap>{
   return normalize(login,year,result.data?.user??null);
 }
 
-export const getRecap=unstable_cache(fetchRecap,['github-recap-v2'],{revalidate:3600});
+export const getRecap=unstable_cache(fetchRecap,['github-recap-v3'],{revalidate:3600});

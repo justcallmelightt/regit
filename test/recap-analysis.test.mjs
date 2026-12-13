@@ -47,3 +47,10 @@ test('finds a return after a recorded gap and reads exact manifest dependencies'
   assert.deepEqual(recap.techStack.map(item=>item.name),['FastAPI','Next.js','Pandas','React','Tailwind CSS']);
   assert.ok(!recap.repos.some(repo=>repo.name==='private'));
 });
+
+test('keeps GitHub day colors instead of guessing a palette from counts',()=>{
+  const colored=dates.map(day=>({...day,color:day.date==='2025-01-01'?'#216e39':'#ebedf0'}));
+  const result=normalize('octocat',2025,{...user,contributionsCollection:{...user.contributionsCollection,contributionCalendar:{totalContributions:9,weeks:[{contributionDays:colored}]}}});
+  assert.equal(result.dailyColors[0],'#216e39');
+  assert.equal(result.dailyColors[1],'#ebedf0');
+});
