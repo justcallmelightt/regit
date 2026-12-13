@@ -203,3 +203,12 @@
 @keyframes heatmap-scan{0%,15%{transform:translateX(0)}42%,100%{transform:translateX(560%)}}
 @media(max-width:700px){.scene-stack .scene-overline,.scene-stack .stack-heading,.scene-stack .data-footnote,.tech-flow-detail{margin-left:22px;margin-right:22px}.scene-stack .stack-heading{font-size:clamp(46px,9vw,68px)!important;margin-left:22px!important;margin-right:22px!important;margin-bottom:24px!important}.tech-flow-tile{min-width:185px;height:64px;padding:0 16px;gap:12px}.tech-flow-tile span{font-size:25px}.tech-flow-tile small{font-size:9px;margin-bottom:12px}.tech-flow-detail{font-size:11px}.scene-stack .data-footnote{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.tech-flow-track,.scene-contributions .contribution-field span[data-active=true],.scene-contributions .contribution-field::after{animation:none!important}.tech-flow-lane{overflow-x:auto}.tech-flow-track{transform:none!important}}
+.contribution-notes{width:min(100%,940px);margin:19px auto 0;display:flex;align-items:center;justify-content:space-between;gap:18px;text-align:left;color:#4c4c4c}
+.contribution-days{margin:0;font-size:15px;letter-spacing:-.025em;white-space:nowrap}
+.contribution-days strong{font-size:21px;font-weight:700;color:#000;font-variant-numeric:tabular-nums}
+.contribution-span{display:flex;align-items:center;gap:13px;margin:0;font-size:11px;font-weight:600;white-space:nowrap}
+.contribution-span span{display:flex;align-items:center;gap:6px}
+.contribution-span b{font-size:13px;color:#000;font-weight:700}
+.contribution-span i{display:block;width:27px;height:1px;background:#9b9b9b}
+.contribution-source{font-size:10px;font-weight:700;letter-spacing:.1em;color:#868686;white-space:nowrap}
+@media(max-width:700px){.contribution-notes{flex-wrap:wrap;gap:8px 12px;margin-top:15px}.contribution-days{font-size:12px}.contribution-days strong{font-size:16px}.contribution-span{order:3;width:100%;font-size:11px;gap:8px}.contribution-span b{font-size:12px}.contribution-span i{width:17px}.contribution-source{font-size:9px}}
