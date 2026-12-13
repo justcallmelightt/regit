@@ -33,3 +33,17 @@ test('rejects an incomplete calendar instead of inventing zero days',()=>{
   const missing={...user,contributionsCollection:{...user.contributionsCollection,contributionCalendar:{totalContributions:9,weeks:[{contributionDays:dates.slice(1)}]}}};
   assert.throws(()=>normalize('octocat',2025,missing),error=>error instanceof GitHubDataError&&error.code==='UPSTREAM');
 });
+
+test('finds a return after a recorded gap and reads exact manifest dependencies',()=>{
+  const withManifests={...user,contributionsCollection:{...user.contributionsCollection,
+    commitContributionsByRepository:[
+      {contributions:{totalCount:5},repository:{name:'alpha',isPrivate:false,description:null,primaryLanguage:{name:'TypeScript'},packageJson:{text:JSON.stringify({dependencies:{next:'15',react:'19',tailwindcss:'4',nextish:'1'}})}}},
+      {contributions:{totalCount:3},repository:{name:'beta',isPrivate:false,description:null,primaryLanguage:{name:'Python'},requirements:{text:'fastapi>=0.100\npandas==2.0\n# django is only a comment'}}},
+      {contributions:{totalCount:1},repository:{name:'private',isPrivate:true,description:null,primaryLanguage:{name:'Go'},packageJson:{text:JSON.stringify({dependencies:{gsap:'3'}})}}},
+    ],
+  }};
+  const recap=normalize('octocat',2025,withManifests);
+  assert.deepEqual(recap.comeback,{date:'2025-12-31',gapDays:362});
+  assert.deepEqual(recap.techStack.map(item=>item.name),['FastAPI','Next.js','Pandas','React','Tailwind CSS']);
+  assert.ok(!recap.repos.some(repo=>repo.name==='private'));
+});

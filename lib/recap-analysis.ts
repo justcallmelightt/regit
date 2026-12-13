@@ -1,10 +1,34 @@
 import type {Recap} from './demo';
+import {findComeback} from './story-moments.ts';
 
 type CalendarDay = {date:string;contributionCount:number};
 type RepositoryContribution = {
   contributions:{totalCount:number};
-  repository:{name:string;description:string|null;primaryLanguage:{name:string}|null};
+  repository:{name:string;description:string|null;isPrivate?:boolean;primaryLanguage:{name:string}|null;packageJson?:{text:string}|null;requirements?:{text:string}|null};
 };
+
+const packages:Record<string,string>={
+  next:'Next.js',react:'React',vue:'Vue',svelte:'Svelte',astro:'Astro',
+  'tailwindcss':'Tailwind CSS','motion':'Motion','framer-motion':'Motion',gsap:'GSAP',
+  express:'Express',fastify:'Fastify','@prisma/client':'Prisma',
+  '@supabase/supabase-js':'Supabase','firebase':'Firebase',vite:'Vite',
+  three:'Three.js','@react-three/fiber':'React Three Fiber',zustand:'Zustand',
+  '@tanstack/react-query':'TanStack Query',
+};
+const pythonPackages:Record<string,string>={fastapi:'FastAPI',django:'Django',flask:'Flask',torch:'PyTorch',pandas:'Pandas',numpy:'NumPy'};
+
+function techNames(repository:RepositoryContribution['repository']):string[]{
+  const found=new Set<string>();
+  try{
+    const manifest=JSON.parse(repository.packageJson?.text||'{}') as {dependencies?:Record<string,string>;devDependencies?:Record<string,string>};
+    for(const name of Object.keys({...manifest.dependencies,...manifest.devDependencies}))if(packages[name])found.add(packages[name]);
+  }catch{/* A malformed or missing manifest is not evidence of a package. */}
+  for(const line of (repository.requirements?.text||'').split(/\r?\n/)){
+    const name=line.trim().match(/^([a-z][a-z\d_-]*)\s*(?:[<=>~!;\[]|$)/i)?.[1]?.toLowerCase().replace(/_/g,'-');
+    if(name&&pythonPackages[name])found.add(pythonPackages[name]);
+  }
+  return [...found];
+}
 export type GraphQLResult = {
   data?:{user:{login:string;contributionsCollection:{contributionCalendar:{totalContributions:number;weeks:{contributionDays:CalendarDay[]}[]};commitContributionsByRepository:RepositoryContribution[]}}|null};
   errors?:{message:string}[];
@@ -37,7 +61,7 @@ export function normalize(login:string,year:number,user:NonNullable<GraphQLResul
     if(count>bestCount){bestCount=count;bestDate=date}
   }
   const repoContributions=collection.commitContributionsByRepository
-    .filter(item=>item.contributions.totalCount>0)
+    .filter(item=>item.contributions.totalCount>0&&!item.repository.isPrivate)
     .sort((a,b)=>b.contributions.totalCount-a.contributions.totalCount);
   const repos=repoContributions.slice(0,3).map(item=>({
     name:item.repository.name,
@@ -52,9 +76,13 @@ export function normalize(login:string,year:number,user:NonNullable<GraphQLResul
   const ranked=[...languageTotals].sort((a,b)=>b[1]-a[1]).slice(0,4);
   const languageDenominator=[...languageTotals.values()].reduce((a,b)=>a+b,0);
   const languages=ranked.map(([name,count],i)=>({name,share:Math.round(count/languageDenominator*100),color:['#d2d2d2','#aaa','#777','#555'][i]}));
+  const techCounts=new Map<string,number>();
+  for(const item of repoContributions)for(const name of techNames(item.repository))techCounts.set(name,(techCounts.get(name)||0)+1);
+  const techStack=[...techCounts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,8).map(([name,repoCount])=>({name,repoCount}));
+  const comeback=findComeback(daily,year);
   const activeMonths=months.filter(count=>count>0).length;
   const type=activeDays===0?'아직 빈 페이지':activeMonths>=9?'꾸준한 기록자':'집중의 계절';
   const typeDescription=activeDays===0?'선택한 기간에 공개 기여 기록이 없습니다.':activeMonths>=9?`${activeMonths}개월에 걸쳐 기여가 기록되었습니다. 활동 시기를 바탕으로 붙인 이름입니다.`:`${activeMonths}개월에 기여가 기록되었습니다. 활동이 모인 시기를 바탕으로 붙인 이름입니다.`;
-  return {source:'github',year,username:user.login||login,total:collection.contributionCalendar.totalContributions,activeDays,bestDay:{date:bestDate,count:Math.max(0,bestCount)},streak,months,weekdays,languages,repos,daily,type,typeDescription};
+  return {source:'github',year,username:user.login||login,total:collection.contributionCalendar.totalContributions,activeDays,bestDay:{date:bestDate,count:Math.max(0,bestCount)},streak,months,weekdays,languages,repos,daily,comeback,techStack,type,typeDescription};
 }
 

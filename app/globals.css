@@ -31,6 +31,34 @@
 .type-asterisk{color:#c6c6c6}
 .story:has(.scene-streak){background:#ebebeb}
 .story:has(.scene-streak) .story-header,.story:has(.scene-streak) .story-controls{color:var(--ink)}
+
+/* The two color chapters mark a return and the tools behind the work. */
+.scene-comeback,.scene-stack{background:#2448e8;color:#fff}
+.scene-comeback .scene-inner,.scene-stack .scene-inner{width:min(100% - 64px,1120px)}
+.scene-comeback .scene-overline,.scene-stack .scene-overline{color:#d5ddff}
+.comeback-heading{max-width:1080px;font-size:clamp(64px,9vw,148px)!important;font-weight:650!important;line-height:.96!important;letter-spacing:-.065em!important;margin:26px 0 50px!important}
+.comeback-heading>span{display:block;font-size:1.25em;line-height:.9;margin-bottom:12px}
+.comeback-heading small{font-size:.32em;vertical-align:.22em;letter-spacing:-.04em;margin-left:.12em}
+.comeback-heading em,.stack-heading em{color:#fff!important;font-weight:400!important}
+.comeback-timeline{display:flex;gap:clamp(5px,1vw,12px);align-items:center;max-width:940px}
+.comeback-timeline span{flex:1;max-width:32px;aspect-ratio:1;border:1px solid #fff;border-radius:2px}
+.comeback-timeline .comeback-mark{background:#fff;border-color:#fff}
+.comeback-date{font-size:14px;color:#e2e7ff;margin-top:22px;letter-spacing:-.01em}
+.scene-stack .scene-inner{display:grid;grid-template-columns: minmax(280px,.88fr) minmax(320px,1.12fr);column-gap:clamp(40px,7vw,130px);align-items:start}
+.scene-stack .scene-overline,.scene-stack .data-footnote{grid-column:1/-1}
+.stack-heading{font-size:clamp(58px,6.5vw,110px)!important;font-weight:650!important;line-height:1!important;letter-spacing:-.065em!important;margin:20px 0 0!important}
+.stack-list{margin-top:24px;max-height:50vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff88 transparent}
+.stack-item{display:grid;grid-template-columns:34px 1fr auto;gap:16px;align-items:baseline;border-bottom:1px solid #ffffff5c;padding:12px 0}
+.stack-item span{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#d5ddff}
+.stack-item strong{font-size:clamp(23px,2.65vw,40px);font-weight:600;letter-spacing:-.045em;line-height:1.05}
+.stack-item small{font-size:11px;color:#d5ddff;white-space:nowrap}
+.scene-stack .data-footnote{margin-top:26px;max-width:900px;color:#d5ddff;line-height:1.55}
+.story:has(.scene-comeback),.story:has(.scene-stack){background:#2448e8}
+.story:has(.scene-comeback) .story-header,.story:has(.scene-comeback) .story-controls,.story:has(.scene-stack) .story-header,.story:has(.scene-stack) .story-controls{color:#fff}
+.story:has(.scene-comeback) .story-progress button span,.story:has(.scene-stack) .story-progress button span{background:#ffffff66}
+.story:has(.scene-comeback) .story-progress button .filled,.story:has(.scene-stack) .story-progress button .filled{background:#fff}
+.story:has(.scene-comeback) .drag-hint,.story:has(.scene-stack) .drag-hint{color:#d5ddff}
+@media(max-width:700px){.scene-comeback .scene-inner,.scene-stack .scene-inner{width:calc(100% - 44px)}.scene-stack .scene-inner{display:block}.stack-heading{font-size:clamp(52px,11vw,82px)!important;margin:14px 0 24px!important}.stack-list{max-height:38vh}.stack-item{grid-template-columns:26px 1fr auto;gap:8px;padding:9px 0}.stack-item strong{font-size:clamp(21px,5vw,30px)}.stack-item small{font-size:10px}.comeback-heading{font-size:clamp(56px,12vw,88px)!important;margin:22px 0 44px!important}.comeback-timeline{gap:4px}.comeback-date{font-size:12px}.scene-stack .data-footnote{font-size:10px}}
 .story:has(.scene-streak) .story-progress button span{background:#c6c6c6}
 .story:has(.scene-streak) .story-progress button .filled{background:var(--ink)}
 .scene-final h2 em{color:var(--paper)}
