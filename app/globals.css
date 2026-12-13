@@ -118,3 +118,8 @@
 .streak-dots{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-auto-columns:30px;gap:7px;width:max-content;max-width:100%;flex-wrap:unset}
 .streak-dots span{width:30px;height:30px;border-radius:2px}
 @media(max-width:560px){.contribution-field{gap:2px;grid-template-columns:repeat(53,minmax(0,1fr));max-height:none;overflow:visible}.contribution-field span{border-radius:1px}.streak-dots{grid-auto-columns:20px;gap:5px}.streak-dots span{width:20px;height:20px}}
+
+/* A continuous, column-led pulse keeps the calendar alive without changing its data levels. */
+.contribution-field span:not(.heatmap-empty){animation:heatmap-pulse 6.2s ease-in-out infinite;animation-delay:var(--wave-delay)}
+@keyframes heatmap-pulse{0%,13%,100%{opacity:1}7%{opacity:.58}}
+@media(prefers-reduced-motion:reduce){.contribution-field span:not(.heatmap-empty){animation:none}}
