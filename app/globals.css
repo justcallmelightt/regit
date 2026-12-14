@@ -214,3 +214,43 @@
 @media(max-width:700px){.contribution-notes{flex-wrap:wrap;gap:8px 12px;margin-top:15px}.contribution-days{font-size:12px}.contribution-days strong{font-size:16px}.contribution-span{order:3;width:100%;font-size:11px;gap:8px}.contribution-span b{font-size:12px}.contribution-span i{width:17px}.contribution-source{font-size:9px}}
 .scene-streak .streak-dots span,.scene-streak .streak-dots span:last-child{background:var(--heat-color,#40c463)}
 .scene-comeback .comeback-timeline .comeback-mark{background:var(--heat-color,#40c463);border-color:var(--heat-color,#40c463)}
+
+/* A recorded return opens the colour chapter from the actual day marker. */
+.story:has(.scene-comeback),.scene-comeback{background:#050505}
+.scene-comeback .scene-inner{z-index:1}
+.comeback-backdrop{position:absolute;inset:0;z-index:0;background:#2448e8;pointer-events:none;will-change:clip-path}
+.scene-comeback .comeback-timeline{position:relative;z-index:2;max-width:980px;gap:clamp(5px,.9vw,12px);margin:0 0 clamp(30px,5vh,54px)}
+.scene-comeback .comeback-timeline span{max-width:44px;min-width:0;border-color:#dce4ff;opacity:.56}
+.scene-comeback .comeback-timeline .comeback-mark{box-shadow:0 0 0 4px #40c46333}
+.scene-comeback .comeback-heading{margin:0!important;max-width:1040px}
+.scene-comeback .comeback-date{margin-top:22px}
+@media(max-width:700px){.scene-comeback .comeback-timeline{gap:4px;margin-bottom:30px}.scene-comeback .comeback-timeline span{max-width:24px}.scene-comeback .comeback-heading{font-size:clamp(54px,12vw,82px)!important}}
+
+/* The same year of actual days returns at the ending as a slow moving field. */
+.scene-final .scene-inner{isolation:isolate}
+.scene-final .scene-inner>:not(.final-year-backdrop){position:relative;z-index:1}
+.final-year-backdrop{position:absolute;z-index:0;top:18%;right:-25%;width:min(1450px,125vw);pointer-events:none;transform:rotate(-10deg);mask-image:linear-gradient(90deg,transparent 0%,transparent 30%,#000 62%)}
+.final-year-grid{display:grid;grid-template-columns:repeat(53,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr));grid-auto-flow:column;gap:5px;opacity:.38;animation:final-year-drift 16s ease-in-out infinite alternate;will-change:transform}
+.final-year-grid span{display:block;aspect-ratio:1;border-radius:2px;background:var(--heat-color,#ebedf0)}
+.final-year-grid .final-year-empty{background:transparent}
+.final-year-dates{display:flex;align-items:center;gap:10px;margin:4px 0 24px;color:#a7a7a7;font-size:11px;font-weight:600;letter-spacing:.02em}
+.final-year-dates strong{color:#fff;font-size:13px;font-weight:650;letter-spacing:-.02em}
+.final-year-dates span{color:#40c463;font-size:15px;margin:0 5px}
+@keyframes final-year-drift{from{transform:translate3d(4%,0,0)}to{transform:translate3d(-4%,0,0)}}
+@media(max-width:700px){.final-year-backdrop{width:1150px;right:-380px;top:34%;transform:rotate(-14deg);mask-image:linear-gradient(90deg,transparent 20%,#000 58%)}.final-year-grid{gap:4px;opacity:.2}.final-year-dates{flex-wrap:wrap;gap:6px;margin:4px 0 17px;font-size:9px}.final-year-dates strong{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.comeback-backdrop{clip-path:none!important;will-change:auto}.final-year-grid{animation:none;will-change:auto}}
+.scene-comeback .comeback-timeline{margin-bottom:24px}
+.scene-comeback .comeback-heading{font-size:clamp(62px,7.7vw,108px)!important;line-height:.9!important}
+.scene-comeback .comeback-heading>span{display:inline;margin-bottom:0}
+.scene-comeback .comeback-date{margin-top:14px}
+.scene-final .scene-overline{margin-bottom:12px}
+.scene-final h2{font-size:clamp(48px,5.2vw,78px)!important;line-height:.96!important}
+.scene-final .final-list-code{margin:18px 0 9px}
+.scene-final .final-list-code .final-code{font-size:13px;line-height:1.22}
+.scene-final .final-list-code .final-stats{margin:3px 0 3px 2ch}
+.scene-final .final-stats strong{font-size:clamp(40px,4vw,57px)}
+.scene-final .final-stats div>span{font-size:10px}
+.scene-final .final-year-dates{margin-bottom:13px}
+.scene-final .final-actions button{padding:12px 18px}
+.scene-final .replay{margin-top:8px}
+@media(max-width:700px){.scene-comeback .comeback-timeline{margin-bottom:18px}.scene-comeback .comeback-heading{font-size:clamp(50px,11vw,76px)!important}.scene-final h2{font-size:clamp(42px,10vw,58px)!important}.scene-final .final-list-code .final-code{font-size:11px}.scene-final .final-stats strong{font-size:clamp(32px,9vw,46px)}.scene-final .final-stats{gap:16px}}
