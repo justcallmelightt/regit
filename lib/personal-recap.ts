@@ -48,3 +48,7 @@ export function recapIdentities(recap: Recap): Identity[] {
 export function recapIdentity(recap: Recap): Identity {
   return recapIdentities(recap)[0];
 }
+
+export function isRareIdentity(id: Identity['id']): boolean {
+  return id === 'burst' || id === 'stars' || id === 'contributor';
+}

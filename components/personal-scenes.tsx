@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
-import type { Identity } from '../lib/personal-recap';
+import { isRareIdentity, type Identity } from '../lib/personal-recap';
 import { Mark } from './mark';
 import { drawMotif } from './recap-art';
 
@@ -73,7 +73,7 @@ export function IdentityScene({ identity, daily, en, reduce, additional, onSave 
       {!reduce && <span className="identity-art-state" aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span>}
     </button>
     <div className="identity-copy">
-      <p className="personal-label identity-label"><Mark /><span>{additional ? (en ? 'Also reflected in your year' : '함께 나타난 유형') : 'Identity'}</span></p>
+      <p className="personal-label identity-label"><Mark /><span>{additional ? (en ? 'Also reflected in your year' : '함께 나타난 유형') : 'Identity'}</span>{isRareIdentity(identity.id) && <span className="identity-rarity">{en ? 'Rare' : '희귀'}</span>}</p>
       <h2>{en ? identity.en : identity.ko}</h2>
       <p>{identity.evidence[en ? 1 : 0]}</p>
       <p className="identity-note">{en ? 'A playful reading of your GitHub activity.' : 'GitHub 활동 패턴을 가볍게 해석한 결과입니다.'}</p>
