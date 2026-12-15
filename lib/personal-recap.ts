@@ -49,6 +49,21 @@ export function recapIdentity(recap: Recap): Identity {
   return recapIdentities(recap)[0];
 }
 
-export function isRareIdentity(id: Identity['id']): boolean {
-  return id === 'burst' || id === 'stars' || id === 'contributor';
+export function identityRarityLabel(id: Identity['id'], en = false): string | undefined {
+  if (id === 'stars') return en ? 'Very rare' : '매우 희귀';
+  if (id === 'burst' || id === 'contributor') return en ? 'Rare' : '희귀';
+  return undefined;
+}
+
+export function identityCriteriaLabel(id: Identity['id'], en = false): string {
+  const criteria: Record<Identity['id'], [string, string]> = {
+    contributor: ['선택한 해에 다른 소유자의 공개 저장소 5곳 이상에서 PR을 총 20개 이상 열었을 때', 'Opened at least 20 PRs across at least 5 public repositories owned by others in the selected year.'],
+    stars: ['본인 소유의 포크가 아닌 공개 저장소 중 현재 스타가 1,000개 이상인 곳이 있을 때', 'Owns a public repository that is not a fork and currently has at least 1,000 stars.'],
+    burst: ['활동일 30일 이상, 최다 기여일 40회 이상이며 그날 기여 수가 활동일 평균의 8배 이상일 때', 'At least 30 active days, with at least 40 contributions on the busiest day and at least 8 times the active-day average.'],
+    explore: ['활동일 5일 이상이며 3위 공개 저장소의 커밋 기여가 10회 이상이고 1위의 65% 이상일 때', 'At least 5 active days, and the third-ranked public repository has at least 10 commit contributions and 65% of the top repository’s count.'],
+    focus: ['활동일 15일 이상이며 가장 활발한 달의 기여가 40회 이상이고 전체의 55% 이상일 때', 'At least 15 active days, and the busiest month accounts for at least 40 contributions and 55% of the year’s total.'],
+    steady: ['4일 이상 기여한 달이 8개월 이상일 때', 'Contributed on at least 4 days in each of at least 8 months.'],
+    notes: ['다른 유형의 조건을 충족하지 않았을 때', 'No other identity criteria were met.'],
+  };
+  return criteria[id][en ? 1 : 0];
 }

@@ -1,7 +1,7 @@
 import { Mark } from '@/components/mark';
 import { palettes } from '@/components/recap-art';
 import { identityPreviews } from '@/lib/demo';
-import { isRareIdentity, recapIdentity } from '@/lib/personal-recap';
+import { identityCriteriaLabel, identityRarityLabel, recapIdentity } from '@/lib/personal-recap';
 
 export default function IdentityPreviewPage() {
   return <main className="identity-preview-page" lang="ko">
@@ -11,9 +11,10 @@ export default function IdentityPreviewPage() {
     <ul>
       {Object.entries(identityPreviews).map(([key, recap]) => {
         const identity = recapIdentity(recap);
+        const rarity = identityRarityLabel(identity.id);
         const [background, color] = palettes[identity.id];
         return <li key={key}><a href={`/?identity=${key}`} style={{background,color}}>
-          <span>{identity.ko}{isRareIdentity(identity.id) && <span className="identity-rarity">희귀</span>}</span><span aria-hidden="true">↗</span>
+          <span>{identity.ko}{rarity && <span className="identity-rarity">{rarity}</span>}<small className="identity-preview-criteria">{identityCriteriaLabel(identity.id)}</small></span><span aria-hidden="true">↗</span>
         </a></li>;
       })}
     </ul>

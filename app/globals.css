@@ -352,3 +352,9 @@
 .identity-explore-link:active { opacity:.7; }
 
 .identity-rarity { display:inline-block; margin-inline-start:6px; border:1px solid currentColor; border-radius:4px; padding:2px 6px; font-size:10px; font-weight:750; line-height:1.2; vertical-align:middle; }
+
+.identity-criteria { font-size:13px; line-height:1.45; margin-block:12px; max-width:46ch; }
+.identity-criteria summary { cursor:pointer; font-weight:700; }
+.identity-criteria summary:active { opacity:.7; }
+.identity-criteria p { margin:6px 0 0; }
+.identity-preview-criteria { display:block; margin-top:6px; line-height:1.4; font-weight:500; }

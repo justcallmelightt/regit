@@ -1,12 +1,13 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
-import { isRareIdentity, type Identity } from '../lib/personal-recap';
+import { identityCriteriaLabel, identityRarityLabel, type Identity } from '../lib/personal-recap';
 import { Mark } from './mark';
 import { drawMotif } from './recap-art';
 
 type SceneProps = { en: boolean; reduce: boolean | null };
 export function IdentityScene({ identity, daily, en, reduce, additional, onSave }: SceneProps & { identity: Identity; daily: number[]; additional?: boolean; onSave: () => void }) {
+  const rarity = identityRarityLabel(identity.id, en);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [paused, setPaused] = useState(false);
   const pointerX = useMotionValue(0);
@@ -73,9 +74,13 @@ export function IdentityScene({ identity, daily, en, reduce, additional, onSave 
       {!reduce && <span className="identity-art-state" aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span>}
     </button>
     <div className="identity-copy">
-      <p className="personal-label identity-label"><Mark /><span>{additional ? (en ? 'Also reflected in your year' : '함께 나타난 유형') : 'Identity'}</span>{isRareIdentity(identity.id) && <span className="identity-rarity">{en ? 'Rare' : '희귀'}</span>}</p>
+      <p className="personal-label identity-label"><Mark /><span>{additional ? (en ? 'Also reflected in your year' : '함께 나타난 유형') : 'Identity'}</span>{rarity && <span className="identity-rarity">{rarity}</span>}</p>
       <h2>{en ? identity.en : identity.ko}</h2>
       <p>{identity.evidence[en ? 1 : 0]}</p>
+      <details className="identity-criteria">
+        <summary>{en ? 'Qualification criteria' : '선정 조건'}</summary>
+        <p>{identityCriteriaLabel(identity.id, en)}</p>
+      </details>
       <p className="identity-note">{en ? 'A playful reading of your GitHub activity.' : 'GitHub 활동 패턴을 가볍게 해석한 결과입니다.'}</p>
       <div className="identity-actions"><button type="button" className="identity-save" onClick={onSave}
         onPointerEnter={event => { if (event.pointerType !== 'touch') illuminateFromButton(event.currentTarget); }}
