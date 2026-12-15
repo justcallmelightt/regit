@@ -311,3 +311,38 @@
 .identity-preview-page a { color:inherit; text-decoration:none; }
 .identity-preview-page li a { display:flex; justify-content:space-between; padding:16px; font-weight:700; }
 .identity-preview-page li a:active { transform:scale(.985); }
+
+.identity-art-control {
+  position:relative;
+  grid-column:2;
+  grid-row:1;
+  width:100%;
+  min-width:0;
+  border:0;
+  padding:0;
+  background:none;
+  color:inherit;
+}
+.identity-art-control:disabled { opacity:1; cursor:default; }
+.identity-art-pointer,.identity-art-loop { display:block; }
+.identity-art-control .identity-art { display:block; }
+.identity-art-loop[data-paused="true"], .identity-art-loop[data-paused="true"] .identity-art { animation-play-state:paused; }
+.identity-art-state {
+  position:absolute;
+  right:12px;
+  bottom:8px;
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  border:1px solid currentColor;
+  border-radius:50%;
+  font-size:13px;
+  opacity:.65;
+}
+.identity-art-control:is(:hover,:focus-visible,[aria-pressed="true"]) .identity-art-state { opacity:1; }
+@media(max-width:650px) {
+  .identity-art-control { grid-column:1; grid-row:1; }
+}
+@media(prefers-reduced-motion:reduce) {
+}

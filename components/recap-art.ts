@@ -10,7 +10,24 @@ export const palettes: Record<Identity['id'], readonly [string, string, string]>
   notes: ['#eeeae1', '#222019', '#6d695e'],
 };
 
-export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], daily: number[]) {
+// Each tile keeps its own timing. Pausing the canvas clock freezes the pattern.
+function recorderPulse(index: number, time: number) {
+  const sample = (seed: number) => {
+    const value = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+    return value - Math.floor(value);
+  };
+  const period = 3.4 + sample(index + 1) * 6.1;
+  const cursor = time + sample(index + 409) * period;
+  const cycle = Math.floor(cursor / period);
+  const seed = index * 127 + cycle * 83;
+  const duration = .42 + sample(seed + 8) * 1.13;
+  const start = sample(seed + 17) * (period - duration);
+  const progress = (cursor % period - start) / duration;
+  return progress > 0 && progress < 1 ? Math.sin(progress * Math.PI) ** 1.4 : 0;
+}
+
+export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], daily: number[], time?: number) {
+  const wave = (offset: number, speed: number) => time === undefined ? 0 : Math.sin(time * speed + offset);
   const [, ink, accent] = palettes[id];
   ctx.clearRect(0, 0, 720, 540);
   ctx.save();
@@ -20,13 +37,15 @@ export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], dai
   ctx.lineWidth = 3;
   if (id === 'steady' || id === 'notes') {
     daily.forEach((count, index) => {
-      ctx.globalAlpha = count ? .45 + Math.min(count, 10) / 20 : .12;
+      const glow = id === 'steady' && time !== undefined ? recorderPulse(index, time) : 0;
+      ctx.globalAlpha = count ? Math.min(1, .45 + Math.min(count, 10) / 20 + glow * .52) : .12 + glow * .28;
       ctx.fillRect(index % 23 * 25 - 284, Math.floor(index / 23) * 25 - 205, 20, 20);
     });
   } else if (id === 'stars') {
     for (let n = 0; n < 7; n++) {
-      ctx.rotate(.18);
-      const size = 42 + n * 27;
+      ctx.save();
+      ctx.rotate(.18 * (n + 1) + wave(n * .48, 1.45) * .11);
+      const size = 42 + n * 27 + wave(-n * .55, 2.15) * 12;
       ctx.beginPath();
       ctx.moveTo(0, -size);
       ctx.quadraticCurveTo(size * .14, -size * .14, size, 0);
@@ -34,6 +53,7 @@ export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], dai
       ctx.quadraticCurveTo(-size * .14, size * .14, -size, 0);
       ctx.quadraticCurveTo(-size * .14, -size * .14, 0, -size);
       ctx.stroke();
+      ctx.restore();
     }
   } else if (id === 'contributor') {
     for (let row = 0; row < 9; row++) {
@@ -47,25 +67,42 @@ export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], dai
         ctx.arc(x, end, 6, 0, Math.PI * 2);
         ctx.fill();
       }
+      if (time !== undefined) {
+        const progress = (time * .23 + row * .12) % 1;
+        const inverse = 1 - progress;
+        const x = -285 * inverse ** 3 - 315 * inverse ** 2 * progress
+          + 315 * inverse * progress ** 2 + 285 * progress ** 3;
+        const pulseY = y * (inverse ** 3 + 3 * inverse ** 2 * progress
+          - 3 * inverse * progress ** 2 - progress ** 3);
+        ctx.globalAlpha = Math.sin(Math.PI * progress);
+        ctx.beginPath();
+        ctx.arc(x, pulseY, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
     }
   } else if (id === 'focus') {
     for (let i = 0; i < 15; i++) {
-      ctx.rotate(.085);
-      const size = 46 + i * 22;
+      ctx.save();
+      ctx.rotate(.085 * (i + 1) + wave(-i * .41, 1.65) * .15);
+      const size = 46 + i * 22 + wave(-i * .41, 1.65) * 13;
       ctx.strokeRect(-size / 2, -size / 2, size, size);
+      ctx.restore();
     }
   } else {
     const rays = id === 'burst' ? 40 : 16;
     for (let i = 0; i < rays; i++) {
       const intensity = Math.min(daily[i * 9] ?? 0, 20);
-      ctx.rotate(Math.PI * 2 / rays);
+      ctx.save();
+      ctx.rotate(Math.PI * 2 * (i + 1) / rays + wave(i * .5, 1.35) * .08);
       ctx.fillStyle = i % 3 === 0 ? accent : ink;
       ctx.beginPath();
       ctx.moveTo(18, 0);
-      ctx.lineTo(155 + intensity * 4 + (i % 4) * 19, id === 'burst' ? 4 : 20);
+      ctx.lineTo(155 + intensity * 4 + (i % 4) * 19 + wave(-i * .43, id === 'burst' ? 3 : 1.6) * (id === 'burst' ? 34 : 21), id === 'burst' ? 4 : 20);
       ctx.lineTo(id === 'burst' ? 76 : 190, 32);
       ctx.closePath();
       ctx.fill();
+      ctx.restore();
     }
   }
   ctx.restore();
