@@ -26,7 +26,7 @@ function recorderPulse(index: number, time: number) {
   return progress > 0 && progress < 1 ? Math.sin(progress * Math.PI) ** 1.4 : 0;
 }
 
-export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], daily: number[], time?: number) {
+export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], daily: number[], time?: number, light?: { x: number; y: number; strength: number; startedAt: number }) {
   const wave = (offset: number, speed: number) => time === undefined ? 0 : Math.sin(time * speed + offset);
   const [, ink, accent] = palettes[id];
   ctx.clearRect(0, 0, 720, 540);
@@ -51,7 +51,15 @@ export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], dai
       const pulse = time === undefined ? 0 : recorderPulse(index, time);
       const canTurnWhite = index % 5 === 0;
       const peakOpacity = canTurnWhite ? 1 : .86;
-      ctx.globalAlpha = baseline + (peakOpacity - baseline) * Math.min(1, pulse / .87);
+      const opacity = baseline + (peakOpacity - baseline) * Math.min(1, pulse / .87);
+      const distance = light ? Math.hypot(x + 370 - light.x, y + 280 - light.y) : Infinity;
+      const travelTime = Math.min(.9, distance / 1650);
+      const age = (time ?? 0) - (light?.startedAt ?? 0) - travelTime;
+      const progress = Math.max(0, Math.min(1, age / .48));
+      const arrival = progress * progress * (3 - 2 * progress);
+      const grain = .25 + ((index * 61) % 97) / 180;
+      const glow = arrival * grain * (light?.strength ?? 0);
+      ctx.globalAlpha = opacity + (1 - opacity) * glow;
       ctx.fillRect(x, y, 20, 20);
     });
   } else if (id === 'notes') {
