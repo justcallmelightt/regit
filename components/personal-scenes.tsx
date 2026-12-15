@@ -77,11 +77,13 @@ export function IdentityScene({ identity, daily, en, reduce, additional, onSave 
       <h2>{en ? identity.en : identity.ko}</h2>
       <p>{identity.evidence[en ? 1 : 0]}</p>
       <p className="identity-note">{en ? 'A playful reading of your GitHub activity.' : 'GitHub 활동 패턴을 가볍게 해석한 결과입니다.'}</p>
-      <button type="button" className="identity-save" onClick={onSave}
+      <div className="identity-actions"><button type="button" className="identity-save" onClick={onSave}
         onPointerEnter={event => { if (event.pointerType !== 'touch') illuminateFromButton(event.currentTarget); }}
         onPointerLeave={event => { if (!event.currentTarget.matches(':focus-visible')) clearButtonLight(); }}
         onFocus={event => illuminateFromButton(event.currentTarget)}
         onBlur={event => { if (!event.currentTarget.matches(':hover')) clearButtonLight(); }}>{en ? 'Save identity poster ↗' : '유형 포스터 저장 ↗'}</button>
+        <a className="identity-explore-link" href="/identity-preview">{en ? 'Explore all identities ↗' : '다른 유형 둘러보기 ↗'}</a>
+      </div>
     </div>
   </article>;
 }

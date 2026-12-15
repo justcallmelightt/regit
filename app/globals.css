@@ -347,4 +347,6 @@
 @media(prefers-reduced-motion:reduce) {
 }
 
-.scene-final a.replay { display:inline-block; margin-inline-end:16px; text-decoration:underline; text-underline-offset:3px; }
+.identity-actions { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+.identity-explore-link { color:inherit; font-size:13px; font-weight:650; text-underline-offset:3px; }
+.identity-explore-link:active { opacity:.7; }
