@@ -70,7 +70,7 @@ export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], dai
   ctx.restore();
 }
 
-export async function saveRecapPoster(recap: import('../lib/demo').Recap, identity: Identity, en: boolean, summary: boolean) {
+export async function saveRecapPoster(recap: import('../lib/demo').Recap, identity: Identity, en: boolean) {
   await document.fonts.ready;
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
@@ -97,21 +97,15 @@ export async function saveRecapPoster(recap: import('../lib/demo').Recap, identi
   };
   line('re:git', 126, 58);
   line(`${recap.year} / @${recap.username}`, 252, 35, 600);
-  line(summary ? (en ? 'Your year in code' : '코드로 남긴 한 해') : (en ? identity.en : identity.ko), 407, 110);
-  if (summary) {
-    line(`${recap.total.toLocaleString(en ? 'en-US' : 'ko-KR')} ${en ? 'contributions' : '기여'}`, 1430, 74);
-    line(`${recap.activeDays} ${en ? 'active days' : '활동일'}  /  ${recap.streak} ${en ? 'day streak' : '일 연속'}`, 1530, 44);
-    line(en ? identity.en : identity.ko, 1640, 46);
-  } else {
-    line(identity.evidence[en ? 1 : 0], 1450, 43, 550);
-  }
+  line(en ? identity.en : identity.ko, 407, 110);
+  line(identity.evidence[en ? 1 : 0], 1450, 43, 550);
   line(recap.source === 'sample' ? (en ? 'SAMPLE DATA' : '샘플 데이터') : 'GitHub / Lightframe', 1810, 34);
   const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('PNG unavailable');
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `regit-${recap.username}-${recap.year}-${summary ? 'recap' : identity.id}.png`;
+  link.download = `regit-${recap.username}-${recap.year}-${identity.id}.png`;
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }

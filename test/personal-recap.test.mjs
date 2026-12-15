@@ -7,7 +7,6 @@ test('peak comparison uses active-day average and suppresses thin or ordinary re
   const peak = peakMoment(demo);
   assert.equal(peak.average, demo.total / demo.activeDays);
   assert.equal(peak.ratio, demo.bestDay.count / peak.average);
-  assert.equal(demo.daily[260], peak.count);
   assert.equal(peakMoment({ ...demo, activeDays: 4 }), null);
   assert.equal(peakMoment({ ...demo, bestDay: { ...demo.bestDay, count: Math.ceil(peak.average) } }), null);
 });

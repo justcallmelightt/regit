@@ -255,31 +255,13 @@
 .scene-final .replay{margin-top:8px}
 @media(max-width:700px){.scene-comeback .comeback-timeline{margin-bottom:18px}.scene-comeback .comeback-heading{font-size:clamp(50px,11vw,76px)!important}.scene-final h2{font-size:clamp(42px,10vw,58px)!important}.scene-final .final-list-code .final-code{font-size:11px}.scene-final .final-stats strong{font-size:clamp(32px,9vw,46px)}.scene-final .final-stats{gap:16px}}
 
-/* Personal features take over the existing story frame. */
-.story[data-scene="repositories"], .scene-repositories { background:#ffdc58; color:#17130b; }
-.story[data-scene="peak"], .scene-peak { background:#07382c; color:#efffdc; }
 .story[data-scene="type"], .scene-type { background:var(--identity-paper); color:var(--identity-ink); }
-.story:is([data-scene="repositories"],[data-scene="peak"],[data-scene="type"]) .story-progress button span { background:currentColor; opacity:.25; }
-.story:is([data-scene="repositories"],[data-scene="peak"],[data-scene="type"]) .story-progress button .filled { opacity:1; }
-.story:is([data-scene="repositories"],[data-scene="peak"],[data-scene="type"]) :is(.story-progress button,.drag-hint) { color:inherit; }
-:is(.scene-repositories,.scene-peak,.scene-type) .scene-inner { width:100%; height:100%; max-width:none; }
-.personal-project,.personal-peak,.personal-identity { position:relative; isolation:isolate; height:100%; display:grid; align-content:center; padding:clamp(24px,7vw,100px); }
-.personal-label { font-size:11px; font-weight:750; letter-spacing:.19em; margin:0 0 22px; }
-.personal-project { grid-template-rows:auto auto auto; }
-.project-reveal { position:relative; }
-.project-candidate { position:absolute; inset-inline:0; top:32%; color:#4f3a0d; font-size:clamp(25px,5vw,72px); white-space:nowrap; pointer-events:none; }
-.scene .project-name { position:relative; z-index:1; margin:0; font-size:clamp(54px,13vw,190px); line-height:.95; letter-spacing:-.07em; overflow-wrap:anywhere; }
-.scene .project-name-long { font-size:clamp(42px,8vw,120px); }
-.project-facts { display:flex; align-items:baseline; gap:clamp(14px,4vw,60px); flex-wrap:wrap; border-top:1px solid currentColor; margin-top:clamp(24px,5vh,66px); padding-top:16px; }
-.project-facts strong { font-size:clamp(25px,4vw,56px); line-height:1; }
-.project-facts small { font-size:.42em; }
-.project-facts p { margin:0; max-width:48ch; line-height:1.4; overflow-wrap:anywhere; }
-.peak-backdrop { position:absolute; inset:0; z-index:-1; background:#b8fb81; }
-.personal-peak { text-align:center; color:#142d18; }
-.scene .peak-copy h2 { font-size:clamp(112px,24vw,310px); line-height:.86; letter-spacing:-.085em; margin:0 0 24px; font-variant-numeric:tabular-nums; }
-.peak-copy h2 small { font-size:.35em; margin-inline-start:.12em; }
-.peak-copy p { margin-inline:auto; }
-.peak-detail { font-size:13px; font-weight:650; }
+.story[data-scene="type"] :is(.story-progress button,.drag-hint) { color:inherit; }
+.story[data-scene="type"] .story-progress button span { background:currentColor; opacity:.25; }
+.story[data-scene="type"] .story-progress button .filled { opacity:1; }
+.scene-type .scene-inner { width:100%; height:100%; max-width:none; }
+.personal-identity { position:relative; isolation:isolate; height:100%; display:grid; align-content:center; padding:clamp(24px,7vw,100px); }
+.personal-identity .personal-label { font-size:11px; font-weight:750; letter-spacing:.19em; margin:0 0 22px; }
 .personal-identity { grid-template-columns:minmax(0,1fr) minmax(0,.95fr); align-items:center; gap:12px; }
 .identity-art { width:100%; object-fit:contain; grid-column:2; grid-row:1; }
 .identity-copy { grid-column:1; grid-row:1; }
@@ -308,18 +290,5 @@
   .scene .identity-copy h2 { font-size:clamp(42px,10vw,72px); margin-bottom:10px; }
   .identity-copy .personal-label { margin-bottom:8px; }
   .identity-copy p { margin-top:5px; margin-bottom:8px; }
-  .personal-peak h2 small { display:inline-block; }
 }
 @media(prefers-reduced-motion:reduce) { .identity-art-animated { animation:none; } }
-
-.scene .personal-peak-dated h2 {
-  font-size:clamp(56px,13vw,180px);
-  line-height:1;
-  letter-spacing:-.065em;
-  white-space:nowrap;
-}
-.peak-detail { display:grid; justify-items:center; gap:8px; }
-.peak-detail strong { font-size:clamp(30px,5vw,64px); line-height:1; letter-spacing:-.05em; }
-@media(max-width:400px) {
-  .scene .personal-peak-dated h2 { font-size:clamp(42px,12.5vw,56px); }
-}
