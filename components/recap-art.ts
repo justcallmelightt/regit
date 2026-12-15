@@ -35,10 +35,24 @@ export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], dai
   ctx.strokeStyle = accent;
   ctx.fillStyle = ink;
   ctx.lineWidth = 3;
-  if (id === 'steady' || id === 'notes') {
+  if (id === 'steady') {
     daily.forEach((count, index) => {
-      const glow = id === 'steady' && time !== undefined ? recorderPulse(index, time) : 0;
-      ctx.globalAlpha = count ? Math.min(1, .45 + Math.min(count, 10) / 20 + glow * .52) : .12 + glow * .28;
+      const x = index % 23 * 25 - 284;
+      const y = Math.floor(index / 23) * 25 - 205;
+      const baseline = count ? .31 + Math.min(count, 10) * .041 : .13;
+      for (let dot = 0; dot < 4; dot++) {
+        const dotIndex = index * 4 + dot;
+        const pulse = time === undefined ? 0 : recorderPulse(dotIndex, time);
+        const canTurnWhite = dotIndex % 9 === 0;
+        ctx.globalAlpha = canTurnWhite && pulse > .87
+          ? 1
+          : Math.min(.94, baseline + pulse * (canTurnWhite ? .84 : .64));
+        ctx.fillRect(x + (dot % 2) * 12, y + Math.floor(dot / 2) * 12, 9, 9);
+      }
+    });
+  } else if (id === 'notes') {
+    daily.forEach((count, index) => {
+      ctx.globalAlpha = count ? .45 + Math.min(count, 10) / 20 : .12;
       ctx.fillRect(index % 23 * 25 - 284, Math.floor(index / 23) * 25 - 205, 20, 20);
     });
   } else if (id === 'stars') {
