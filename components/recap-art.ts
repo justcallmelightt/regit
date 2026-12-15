@@ -36,19 +36,23 @@ export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], dai
   ctx.fillStyle = ink;
   ctx.lineWidth = 3;
   if (id === 'steady') {
+    for (let index = 0; index < 22; index++) {
+      const column = (index * 7 + 2) % 22;
+      const row = (index * 11 + 3) % 14;
+      if ((row + 1) * 23 + column + 1 >= daily.length) continue;
+      const pulse = time === undefined ? 0 : recorderPulse(400 + index, time);
+      ctx.globalAlpha = .34 + pulse * .16;
+      ctx.fillRect(column * 25 - 264, row * 25 - 185, 5, 5);
+    }
     daily.forEach((count, index) => {
       const x = index % 23 * 25 - 284;
       const y = Math.floor(index / 23) * 25 - 205;
       const baseline = count ? .31 + Math.min(count, 10) * .041 : .13;
-      for (let dot = 0; dot < 4; dot++) {
-        const dotIndex = index * 4 + dot;
-        const pulse = time === undefined ? 0 : recorderPulse(dotIndex, time);
-        const canTurnWhite = dotIndex % 9 === 0;
-        ctx.globalAlpha = canTurnWhite && pulse > .87
-          ? 1
-          : Math.min(.94, baseline + pulse * (canTurnWhite ? .84 : .64));
-        ctx.fillRect(x + (dot % 2) * 12, y + Math.floor(dot / 2) * 12, 9, 9);
-      }
+      const pulse = time === undefined ? 0 : recorderPulse(index, time);
+      const canTurnWhite = index % 5 === 0;
+      const peakOpacity = canTurnWhite ? 1 : .86;
+      ctx.globalAlpha = baseline + (peakOpacity - baseline) * Math.min(1, pulse / .87);
+      ctx.fillRect(x, y, 20, 20);
     });
   } else if (id === 'notes') {
     daily.forEach((count, index) => {
