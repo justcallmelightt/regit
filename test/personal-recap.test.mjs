@@ -30,9 +30,9 @@ test('burst identity requires enough active days and a genuinely large peak', ()
 });
 
 test('social identities only apply when the observed counts meet their thresholds', () => {
-  const stars = { name: 'atlas', count: 1000 };
+  const stars = { name: 'atlas', count: 50 };
   assert.equal(recapIdentity({ ...demo, projectStars: stars }).id, 'stars');
-  assert.notEqual(recapIdentity({ ...demo, projectStars: { ...stars, count: 999 } }).id, 'stars');
+  assert.notEqual(recapIdentity({ ...demo, projectStars: { ...stars, count: 49 } }).id, 'stars');
   assert.equal(recapIdentity({ ...demo, externalPRs: { count: 20, repositories: 5 } }).id, 'contributor');
   assert.notEqual(recapIdentity({ ...demo, externalPRs: { count: 20, repositories: 4 } }).id, 'contributor');
 });
@@ -52,6 +52,40 @@ test('additional identities follow the existing priority and stop after three ma
     externalPRs: { count: 20, repositories: 5 },
     repos: identityPreviews.explore.repos,
   } };
-  assert.deepEqual(recapIdentities(recap).map(({id})=>id), ['contributor', 'stars', 'burst']);
+  assert.deepEqual(recapIdentities(recap).map(({id})=>id), ['contributor', 'world', 'burst']);
   assert.deepEqual(recapIdentities(identityPreviews.notes).map(({id})=>id), ['notes']);
+});
+
+
+test('star tiers are exclusive at 49, 50, 999 and 1000 stars', async () => {
+  const { recapIdentities, identityRarityLabel } = await import('../lib/personal-recap.ts');
+  for (const [count, expected] of [[49, []], [50, ['stars']], [999, ['stars']], [1000, ['world']]]) {
+    const ids = recapIdentities({ ...demo, projectStars: { name: 'atlas', count } })
+      .map(({ id }) => id).filter(id => id === 'stars' || id === 'world');
+    assert.deepEqual(ids, expected);
+  }
+  assert.deepEqual(['world', 'stars', 'contributor', 'explore', 'steady'].map(id => identityRarityLabel(id)),
+    ['극히 희귀', '꽤 희귀', '희귀', '다소 희귀', undefined]);
+});
+
+test('exploration requires 50 percent and retains the ten-commit minimum', () => {
+  const withCounts = (top, third) => ({ ...demo, repos: demo.repos.map((repo, index) =>
+    ({ ...repo, count: [top, top, third][index] })) });
+  assert.equal(recapIdentity(withCounts(100, 50)).id, 'explore');
+  assert.notEqual(recapIdentity(withCounts(100, 49)).id, 'explore');
+  assert.notEqual(recapIdentity(withCounts(18, 9)).id, 'explore');
+});
+
+test('steady requires seven months with at least four active days each', () => {
+  const withMonths = seventhDays => {
+    const daily = Array.from({ length: 365 }, (_, index) => {
+      const date = new Date(Date.UTC(2025, 0, index + 1));
+      const month = date.getUTCMonth();
+      return Number(date.getUTCDate() <= (month < 6 ? 4 : month === 6 ? seventhDays : 0));
+    });
+    const total = daily.reduce((sum, count) => sum + count, 0);
+    return { ...demo, daily, total, activeDays: total, months: [4,4,4,4,4,4,seventhDays,0,0,0,0,0], repos: [], bestDay: {date:'2025-01-01',count:1} };
+  };
+  assert.equal(recapIdentity(withMonths(4)).id, 'steady');
+  assert.notEqual(recapIdentity(withMonths(3)).id, 'steady');
 });

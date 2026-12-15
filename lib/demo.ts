@@ -27,7 +27,8 @@ const burstPreview = previewWithDaily(Array.from({length:365},(_,index)=>index==
 const notesPreview = previewWithDaily(Array.from({length:365},(_,index)=>index===20?2:0));
 
 export const identityPreviews = {
-  stars: { ...demo, projectStars: { name: 'atlas', count: 1500 } },
+  world: { ...demo, projectStars: { name: 'atlas', count: 1500 } },
+  stars: { ...demo, projectStars: { name: 'atlas', count: 120 } },
   contributor: { ...demo, externalPRs: { count: 24, repositories: 6 } },
   burst: burstPreview,
   explore: {...steadyPreview,repos:steadyPreview.repos.map((repo,index)=>({...repo,count:60-index*5}))},

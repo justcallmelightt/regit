@@ -302,7 +302,7 @@
 
 .story-controls .page-position span { font-size:inherit; letter-spacing:inherit; }
 .language-bar i { display:block; }
-.identity-stars .identity-art-animated { animation-name:identity-expand; }
+.identity-world .identity-art-animated,.identity-stars .identity-art-animated { animation-name:identity-expand; }
 .identity-contributor .identity-art-animated { animation-name:identity-grid; }
 
 .identity-preview-page { max-width:780px; padding:clamp(24px,7vw,80px); margin:auto; }
@@ -358,3 +358,18 @@
 .identity-criteria summary:active { opacity:.7; }
 .identity-criteria p { margin:6px 0 0; }
 .identity-preview-criteria { display:block; margin-top:6px; line-height:1.4; font-weight:500; }
+
+.personal-identity .identity-label {
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 10px;
+  font-size:clamp(14px,1.5vw,17px);
+}
+.identity-label .mark { font-size:clamp(24px,2.5vw,29px); }
+.identity-label .identity-rarity {
+  margin-inline-start:0;
+  padding:4px 9px;
+  font-size:clamp(13px,1.5vw,16px);
+  font-weight:800;
+  white-space:nowrap;
+}

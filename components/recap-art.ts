@@ -5,6 +5,7 @@ export const palettes: Record<Identity['id'], readonly [string, string, string]>
   explore: ['#ffe34c', '#141210', '#204aff'],
   focus: ['#101211', '#d9ff4a', '#97bb16'],
   burst: ['#f43e22', '#fff7e3', '#741d12'],
+  world: ['#321650', '#fff0cc', '#d494ff'],
   stars: ['#ffe79b', '#251722', '#9b386a'],
   contributor: ['#c8efff', '#102d52', '#1762c4'],
   notes: ['#eeeae1', '#222019', '#6d695e'],
@@ -67,7 +68,7 @@ export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], dai
       ctx.globalAlpha = count ? .45 + Math.min(count, 10) / 20 : .12;
       ctx.fillRect(index % 23 * 25 - 284, Math.floor(index / 23) * 25 - 205, 20, 20);
     });
-  } else if (id === 'stars') {
+  } else if (id === 'stars' || id === 'world') {
     for (let n = 0; n < 7; n++) {
       ctx.save();
       ctx.rotate(.18 * (n + 1) + wave(n * .48, 1.45) * .11);
