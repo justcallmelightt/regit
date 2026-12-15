@@ -346,3 +346,5 @@
 }
 @media(prefers-reduced-motion:reduce) {
 }
+
+.scene-final a.replay { display:inline-block; margin-inline-end:16px; text-decoration:underline; text-underline-offset:3px; }
