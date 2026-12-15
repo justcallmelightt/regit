@@ -36,3 +36,10 @@ test('social identities only apply when the observed counts meet their threshold
   assert.equal(recapIdentity({ ...demo, externalPRs: { count: 20, repositories: 5 } }).id, 'contributor');
   assert.notEqual(recapIdentity({ ...demo, externalPRs: { count: 20, repositories: 4 } }).id, 'contributor');
 });
+
+test('each review link lands on its named identity', async () => {
+  const { identityPreviews } = await import('../lib/demo.ts');
+  for (const [key, recap] of Object.entries(identityPreviews)) {
+    assert.equal(recapIdentity(recap).id, key);
+  }
+});

@@ -3,7 +3,39 @@ export const demo:Recap={source:'sample',year:2025,username:'octocat',total:1284
 export const months=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
 export const days=['월','화','수','목','금','토','일'];
 
+function previewWithDaily(counts: number[]): Recap {
+  const monthCounts = Array<number>(12).fill(0);
+  const weekCounts = Array<number>(7).fill(0);
+  let streak = 0;
+  let run = 0;
+  counts.forEach((count,index)=>{
+    const date = new Date(Date.UTC(demo.year,0,index+1));
+    monthCounts[date.getUTCMonth()] += count;
+    weekCounts[(date.getUTCDay()+6)%7] += count;
+    run = count ? run+1 : 0;
+    streak = Math.max(streak,run);
+  });
+  const max = Math.max(...counts);
+  const date = max ? new Date(Date.UTC(demo.year,0,counts.indexOf(max)+1)).toISOString().slice(0,10) : '';
+  return {...demo,daily:counts,total:counts.reduce((sum,count)=>sum+count,0),activeDays:counts.filter(Boolean).length,
+    streak,months:monthCounts,weekdays:weekCounts,bestDay:{date,count:max},comeback:null};
+}
+
+const steadyPreview = previewWithDaily(Array.from({length:365},(_,index)=>index%5===0?3:0));
+const focusPreview = previewWithDaily(Array.from({length:365},(_,index)=>index<21?4:index%37===0?1:0));
+const burstPreview = previewWithDaily(Array.from({length:365},(_,index)=>index===260?80:index%6===0?3:0));
+const notesPreview = previewWithDaily(Array.from({length:365},(_,index)=>index===20?2:0));
+
 export const identityPreviews = {
   stars: { ...demo, projectStars: { name: 'atlas', count: 1500 } },
   contributor: { ...demo, externalPRs: { count: 24, repositories: 6 } },
+  burst: burstPreview,
+  explore: {...steadyPreview,repos:steadyPreview.repos.map((repo,index)=>({...repo,count:60-index*5}))},
+  focus: focusPreview,
+  steady: steadyPreview,
+  notes: {...notesPreview,repos:[],languages:[],techStack:[]},
 } satisfies Record<string, Recap>;
+
+export function isIdentityPreview(value: string | null): value is keyof typeof identityPreviews {
+  return value !== null && Object.prototype.hasOwnProperty.call(identityPreviews,value);
+}

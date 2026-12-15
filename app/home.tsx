@@ -6,7 +6,7 @@ import { IdentityScene } from '@/components/personal-scenes';
 import { palettes, saveRecapPoster } from '@/components/recap-art';
 import { recapIdentity } from '@/lib/personal-recap';
 import {gsap} from 'gsap';
-import {demo,identityPreviews,days,months,type Recap} from '@/lib/demo';
+import {demo,identityPreviews,isIdentityPreview,days,months,type Recap} from '@/lib/demo';
 type Scene='opening'|'contributions'|'rhythm'|'comeback'|'streak'|'languages'|'stack'|'repositories'|'type'|'final';
 const spring={type:'spring' as const,stiffness:220,damping:30};
 const contributionPalette=['#ebedf0','#9be9a8','#40c463','#30a14e','#216e39'];
@@ -67,7 +67,7 @@ useEffect(()=>{
   const login=params.get('user');
   const selectedYear=Number(params.get('year'));
   const preview=params.get('identity');
-  if(preview==='stars'||preview==='contributor'){
+  if(isIdentityPreview(preview)){
     const example=identityPreviews[preview];
     setRecap(example);setYear(example.year);setStarted(true);
     setIndex(6+Number(Boolean(example.comeback))+Number(example.techStack.length>0));
@@ -91,7 +91,7 @@ useEffect(()=>{if(!started)return;const handler=(e:KeyboardEvent)=>{if(e.key==='
 const notify=(message:string)=>{setToast(message);window.setTimeout(()=>setToast(''),3300)};
 const advance=()=>setIndex(i=>Math.min(i+1,scenes.length-1));const back=()=>setIndex(i=>Math.max(i-1,0));
 const share=async()=>{const url=new URL(window.location.href);url.search='';if(sample){
-const preview=recap.projectStars?'stars':recap.externalPRs?'contributor':null;
+const preview=Object.entries(identityPreviews).find(([,example])=>example===recap)?.[0];
 if(preview)url.searchParams.set('identity',preview);else url.searchParams.set('demo','1');
 }else{url.searchParams.set('user',recap.username);url.searchParams.set('year',String(recap.year))}try{await navigator.clipboard.writeText(url.toString());notify(en?'Recap link copied':'결산 링크를 복사했습니다')}catch{notify(en?'Could not copy the link':'링크를 복사하지 못했습니다')}};
 const download=()=>{const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1500;const c=canvas.getContext('2d');if(!c)return;c.fillStyle='#f0f0f0';c.fillRect(0,0,1200,1500);c.fillStyle='#262626';c.font='bold 72px Pretendard';c.fillText('re:git.',80,125);c.font='bold 140px Pretendard';c.fillText(en?'Your year in code.':'올해의 코드를',80,410);c.fillText(en?'A story worth revisiting.':'다시 읽다.',80,550);c.fillStyle='#808080';c.font='bold 250px Pretendard';c.fillText(String(recap.total),74,900);c.fillStyle='#262626';c.font='44px Pretendard';c.fillText(en?year+' contributions':year+'년의 기여',84,980);c.fillStyle='#5f5f5f';c.font='36px Pretendard';c.fillText((sample?(en?'SAMPLE DATA  ·  @':'샘플 데이터  ·  @'):'@')+recap.username,84,1350);c.fillRect(80,1400,1040,2);const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='regit-'+recap.username+'-'+year+'.png';a.click()};
