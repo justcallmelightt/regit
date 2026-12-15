@@ -15,7 +15,8 @@ test('a sparse calendar yields an observation rather than an assigned identity',
   assert.equal(recapIdentity({ ...demo, activeDays: 1 }).id, 'notes');
 });
 
-test('the comeback identity requires a recorded gap', () => {
-  assert.equal(recapIdentity({ ...demo, comeback: {date: '2025-09-18',gapDays: 30} }).id, 'return');
-  assert.notEqual(recapIdentity({ ...demo, comeback: null }).id, 'return');
+test('an activity gap does not change the assigned identity', () => {
+  const withoutGap = { ...demo, comeback: null };
+  const withGap = { ...demo, comeback: { date: '2025-09-18', gapDays: 30 } };
+  assert.deepEqual(recapIdentity(withGap), recapIdentity(withoutGap));
 });

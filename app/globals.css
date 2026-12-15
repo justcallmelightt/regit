@@ -267,7 +267,6 @@
 .identity-copy { grid-column:1; grid-row:1; }
 .scene .identity-copy h2 { font-size:clamp(54px,8vw,125px); font-weight:740; line-height:.97; letter-spacing:-.065em; word-break:keep-all; overflow-wrap:anywhere; margin:0 0 22px; }
 .identity-focus .identity-copy h2 { font-weight:630; letter-spacing:-.08em; }
-.identity-return .identity-copy h2 { font-weight:620; }
 .identity-burst .identity-copy h2 { font-weight:800; }
 .identity-rhythm .identity-copy h2 { letter-spacing:-.035em; }
 .identity-copy p { line-height:1.5; }
@@ -275,7 +274,7 @@
 .identity-save { border:1px solid currentColor; background:transparent; color:inherit; font-size:13px; font-weight:700; padding:11px 15px; }
 .identity-art-animated { animation:identity-align .88s cubic-bezier(.22,1,.36,1) both; }
 .identity-steady .identity-art-animated,.identity-notes .identity-art-animated { animation-name:identity-grid; }
-.identity-explore .identity-art-animated,.identity-return .identity-art-animated { animation-name:identity-turn; }
+.identity-explore .identity-art-animated { animation-name:identity-turn; }
 .identity-burst .identity-art-animated { animation-name:identity-expand; }
 .identity-rhythm .identity-art-animated { animation-name:identity-wave; }
 @keyframes identity-grid { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }

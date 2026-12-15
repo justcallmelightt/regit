@@ -4,7 +4,6 @@ export const palettes: Record<Identity['id'], readonly [string, string, string]>
   steady: ['#183eea', '#fff', '#9db5ff'],
   explore: ['#ffe34c', '#141210', '#204aff'],
   focus: ['#101211', '#d9ff4a', '#97bb16'],
-  return: ['#ff9dca', '#520c30', '#8f2354'],
   burst: ['#f43e22', '#fff7e3', '#741d12'],
   rhythm: ['#a8f3c6', '#0a3529', '#197755'],
   notes: ['#eeeae1', '#222019', '#6d695e'],
@@ -39,20 +38,6 @@ export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], dai
       const size = 46 + i * 22;
       ctx.strokeRect(-size / 2, -size / 2, size, size);
     }
-  } else if (id === 'return') {
-    ctx.beginPath();
-    for (let i = 0; i <= 640; i++) {
-      const radius = i * .32;
-      const angle = i * .047;
-      const x = Math.cos(angle) * radius;
-      const y = Math.sin(angle) * radius;
-      if (i === 0 || i === 510) ctx.moveTo(x, y);
-      else if (i < 475 || i > 510) ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(0, 0, 18, 0, Math.PI * 2);
-    ctx.fill();
   } else {
     const rays = id === 'burst' ? 40 : 16;
     for (let i = 0; i < rays; i++) {
