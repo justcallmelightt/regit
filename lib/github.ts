@@ -6,10 +6,17 @@ export {GitHubDataError} from './recap-analysis';
 const query = `query YearRecap($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
     login
+    repositories(first: 1, ownerAffiliations: [OWNER], privacy: PUBLIC, isFork: false, orderBy: {field: STARGAZERS, direction: DESC}) {
+      nodes { name stargazerCount }
+    }
     contributionsCollection(from: $from, to: $to) {
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount color } }
+      }
+      pullRequestContributionsByRepository(maxRepositories: 25) {
+        contributions { totalCount }
+        repository { isPrivate owner { login } }
       }
       commitContributionsByRepository(maxRepositories: 20) {
         contributions { totalCount }
@@ -45,4 +52,4 @@ async function fetchRecap(login:string,year:number):Promise<Recap>{
   return normalize(login,year,result.data?.user??null);
 }
 
-export const getRecap=unstable_cache(fetchRecap,['github-recap-v3'],{revalidate:3600});
+export const getRecap=unstable_cache(fetchRecap,['github-recap-v4'],{revalidate:3600});

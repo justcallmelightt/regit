@@ -30,7 +30,7 @@ function techNames(repository:RepositoryContribution['repository']):string[]{
   return [...found];
 }
 export type GraphQLResult = {
-  data?:{user:{login:string;contributionsCollection:{contributionCalendar:{totalContributions:number;weeks:{contributionDays:CalendarDay[]}[]};commitContributionsByRepository:RepositoryContribution[]}}|null};
+  data?:{user:{login:string;repositories?:{nodes:({name:string;stargazerCount:number}|null)[]};contributionsCollection:{contributionCalendar:{totalContributions:number;weeks:{contributionDays:CalendarDay[]}[]};pullRequestContributionsByRepository?:{contributions:{totalCount:number};repository:{isPrivate:boolean;owner:{login:string}}}[];commitContributionsByRepository:RepositoryContribution[]}}|null};
   errors?:{message:string}[];
 };
 
@@ -86,6 +86,15 @@ export function normalize(login:string,year:number,user:NonNullable<GraphQLResul
   const activeMonths=months.filter(count=>count>0).length;
   const type=activeDays===0?'아직 빈 페이지':activeMonths>=9?'꾸준한 기록자':'집중의 계절';
   const typeDescription=activeDays===0?'선택한 기간에 공개 기여 기록이 없습니다.':activeMonths>=9?`${activeMonths}개월에 걸쳐 기여가 기록되었습니다. 활동 시기를 바탕으로 붙인 이름입니다.`:`${activeMonths}개월에 기여가 기록되었습니다. 활동이 모인 시기를 바탕으로 붙인 이름입니다.`;
-  return {source:'github',year,username:user.login||login,total:collection.contributionCalendar.totalContributions,activeDays,bestDay:{date:bestDate,count:Math.max(0,bestCount)},streak,months,weekdays,languages,repos,daily,dailyColors,comeback,techStack,type,typeDescription};
+  const topProject = user.repositories?.nodes[0];
+  const projectStars = topProject ? { name: topProject.name, count: topProject.stargazerCount } : undefined;
+  const externalRepos = collection.pullRequestContributionsByRepository?.filter(({repository, contributions}) =>
+    !repository.isPrivate && repository.owner.login.toLowerCase() !== (user.login || login).toLowerCase() && contributions.totalCount > 0,
+  );
+  const externalPRs = externalRepos ? {
+    count: externalRepos.reduce((sum, item) => sum + item.contributions.totalCount, 0),
+    repositories: externalRepos.length,
+  } : undefined;
+  return {source:'github',projectStars,externalPRs,year,username:user.login||login,total:collection.contributionCalendar.totalContributions,activeDays,bestDay:{date:bestDate,count:Math.max(0,bestCount)},streak,months,weekdays,languages,repos,daily,dailyColors,comeback,techStack,type,typeDescription};
 }
 

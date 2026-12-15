@@ -20,3 +20,19 @@ test('an activity gap does not change the assigned identity', () => {
   const withGap = { ...demo, comeback: { date: '2025-09-18', gapDays: 30 } };
   assert.deepEqual(recapIdentity(withGap), recapIdentity(withoutGap));
 });
+
+test('burst identity requires enough active days and a genuinely large peak', () => {
+  const recap = { ...demo, total: 300, activeDays: 30, bestDay: { ...demo.bestDay, count: 80 } };
+  assert.equal(recapIdentity(recap).id, 'burst');
+  assert.notEqual(recapIdentity({ ...recap, activeDays: 29 }).id, 'burst');
+  assert.notEqual(recapIdentity({ ...recap, bestDay: { ...recap.bestDay, count: 79 } }).id, 'burst');
+  assert.notEqual(recapIdentity({ ...recap, total: 120, bestDay: { ...recap.bestDay, count: 39 } }).id, 'burst');
+});
+
+test('social identities only apply when the observed counts meet their thresholds', () => {
+  const stars = { name: 'atlas', count: 1000 };
+  assert.equal(recapIdentity({ ...demo, projectStars: stars }).id, 'stars');
+  assert.notEqual(recapIdentity({ ...demo, projectStars: { ...stars, count: 999 } }).id, 'stars');
+  assert.equal(recapIdentity({ ...demo, externalPRs: { count: 20, repositories: 5 } }).id, 'contributor');
+  assert.notEqual(recapIdentity({ ...demo, externalPRs: { count: 20, repositories: 4 } }).id, 'contributor');
+});

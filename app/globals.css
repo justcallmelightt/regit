@@ -268,7 +268,6 @@
 .scene .identity-copy h2 { font-size:clamp(54px,8vw,125px); font-weight:740; line-height:.97; letter-spacing:-.065em; word-break:keep-all; overflow-wrap:anywhere; margin:0 0 22px; }
 .identity-focus .identity-copy h2 { font-weight:630; letter-spacing:-.08em; }
 .identity-burst .identity-copy h2 { font-weight:800; }
-.identity-rhythm .identity-copy h2 { letter-spacing:-.035em; }
 .identity-copy p { line-height:1.5; }
 .identity-note { font-size:12px; }
 .identity-save { border:1px solid currentColor; background:transparent; color:inherit; font-size:13px; font-weight:700; padding:11px 15px; }
@@ -276,12 +275,10 @@
 .identity-steady .identity-art-animated,.identity-notes .identity-art-animated { animation-name:identity-grid; }
 .identity-explore .identity-art-animated { animation-name:identity-turn; }
 .identity-burst .identity-art-animated { animation-name:identity-expand; }
-.identity-rhythm .identity-art-animated { animation-name:identity-wave; }
 @keyframes identity-grid { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
 @keyframes identity-turn { from { transform:rotate(-38deg) scale(.58); opacity:0; } to { transform:rotate(0) scale(1); opacity:1; } }
 @keyframes identity-align { from { transform:scale(1.45); opacity:0; } to { transform:scale(1); opacity:1; } }
 @keyframes identity-expand { from { transform:scale(.18); opacity:0; } to { transform:scale(1); opacity:1; } }
-@keyframes identity-wave { 0% { transform:translateY(28px) scaleY(.45); opacity:0; } 60% { transform:translateY(-5px) scaleY(1.06); } 100% { transform:translateY(0) scaleY(1); opacity:1; } }
 @media(max-width:650px) {
   .personal-identity { grid-template-columns:1fr; gap:0; padding-block:6px; }
   .identity-art { grid-column:1; grid-row:1; max-height:clamp(110px,27svh,240px); }
@@ -291,3 +288,19 @@
   .identity-copy p { margin-top:5px; margin-bottom:8px; }
 }
 @media(prefers-reduced-motion:reduce) { .identity-art-animated { animation:none; } }
+
+.personal-identity .identity-label {
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  font-size:13px;
+  font-weight:650;
+  letter-spacing:0;
+}
+.identity-label .mark { font-size:22px; }
+.identity-label :is(.markColon,.markDot) { color:currentColor; opacity:.72; }
+
+.story-controls .page-position span { font-size:inherit; letter-spacing:inherit; }
+.language-bar i { display:block; }
+.identity-stars .identity-art-animated { animation-name:identity-expand; }
+.identity-contributor .identity-art-animated { animation-name:identity-grid; }

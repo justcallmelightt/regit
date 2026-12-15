@@ -5,7 +5,8 @@ export const palettes: Record<Identity['id'], readonly [string, string, string]>
   explore: ['#ffe34c', '#141210', '#204aff'],
   focus: ['#101211', '#d9ff4a', '#97bb16'],
   burst: ['#f43e22', '#fff7e3', '#741d12'],
-  rhythm: ['#a8f3c6', '#0a3529', '#197755'],
+  stars: ['#ffe79b', '#251722', '#9b386a'],
+  contributor: ['#c8efff', '#102d52', '#1762c4'],
   notes: ['#eeeae1', '#222019', '#6d695e'],
 };
 
@@ -22,15 +23,30 @@ export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], dai
       ctx.globalAlpha = count ? .45 + Math.min(count, 10) / 20 : .12;
       ctx.fillRect(index % 23 * 25 - 284, Math.floor(index / 23) * 25 - 205, 20, 20);
     });
-  } else if (id === 'rhythm') {
-    for (let row = 0; row < 9; row++) {
+  } else if (id === 'stars') {
+    for (let n = 0; n < 7; n++) {
+      ctx.rotate(.18);
+      const size = 42 + n * 27;
       ctx.beginPath();
-      for (let x = -330; x <= 330; x += 5) {
-        const strength = daily.length ? Math.min(daily[Math.floor((x + 330) / 5) % daily.length], 20) : 0;
-        const y = (row - 4) * 36 + Math.sin(x / 44 + row * .4) * (17 + strength * 1.4);
-        if (x === -330) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
+      ctx.moveTo(0, -size);
+      ctx.quadraticCurveTo(size * .14, -size * .14, size, 0);
+      ctx.quadraticCurveTo(size * .14, size * .14, 0, size);
+      ctx.quadraticCurveTo(-size * .14, size * .14, -size, 0);
+      ctx.quadraticCurveTo(-size * .14, -size * .14, 0, -size);
       ctx.stroke();
+    }
+  } else if (id === 'contributor') {
+    for (let row = 0; row < 9; row++) {
+      const y = (row - 4) * 41;
+      ctx.beginPath();
+      ctx.moveTo(-285, y);
+      ctx.bezierCurveTo(-105, y, 105, -y, 285, -y);
+      ctx.stroke();
+      for (const [x, end] of [[-285, y], [285, -y]]) {
+        ctx.beginPath();
+        ctx.arc(x, end, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
   } else if (id === 'focus') {
     for (let i = 0; i < 15; i++) {
