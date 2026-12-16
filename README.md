@@ -23,7 +23,7 @@ Some years are built on a steady rhythm. Others come down to a few days or proje
 
 ## Why I made re:git.
 
-I started re:git. as a high school developer in South Korea. I looked forward to seeing my year in music and wondered what it would feel like to revisit a year of building things in the same way. I wanted the recap to feel like an occasion you could share.
+I started re:git. while studying New Media Software at Mirim Meister High School in South Korea. I looked forward to seeing my year in music and wondered what it would feel like to revisit a year of building things in the same way. I wanted the recap to feel like an occasion you could share.
 
 [Read the development story on Velog (Korean) →](https://velog.io/@justcallmelight_/regit)
 
