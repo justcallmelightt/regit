@@ -471,9 +471,7 @@
   opacity:0;
 }
 @keyframes miracle-blackout {
-  0% { opacity:0; }
-  7.5% { opacity:1; }
-  77.5% { opacity:1; }
+  0%,77.5% { opacity:1; }
   85%,100% { opacity:0; visibility:hidden; }
 }
 @keyframes miracle-keystroke { from { opacity:0; } to { opacity:1; } }
@@ -486,11 +484,11 @@
 }
 @keyframes miracle-impact {
   0%,100% { transform:none; }
-  5% { transform:translate(-14px,7px) rotate(-.7deg); }
-  11% { transform:translate(12px,-6px) rotate(.55deg); }
-  19% { transform:translate(-9px,-4px) rotate(-.4deg); }
-  29% { transform:translate(7px,4px) rotate(.3deg); }
-  42% { transform:translate(-5px,2px) rotate(-.2deg); }
+  5% { transform:translate(-24px,12px) rotate(-1.1deg); }
+  11% { transform:translate(21px,-10px) rotate(.9deg); }
+  19% { transform:translate(-16px,-7px) rotate(-.65deg); }
+  29% { transform:translate(11px,6px) rotate(.45deg); }
+  42% { transform:translate(-7px,3px) rotate(-.25deg); }
   58% { transform:translate(3px,-2px); }
   77% { transform:translate(-1px,1px); }
 }

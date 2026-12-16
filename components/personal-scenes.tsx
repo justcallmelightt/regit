@@ -8,7 +8,7 @@ import { drawMotif } from './recap-art';
 type SceneProps = { en: boolean; reduce: boolean | null };
 export function MiracleIntro({ en }: { en: boolean }) {
   const [finished, setFinished] = useState(false);
-  const message = en ? 'Your work reached the world.' : '당신의 기록이 세상에 닿았습니다.';
+  const message = en ? 'You contributed to this world.' : '당신은 이 세상에 기여했습니다.';
   if (finished) return null;
 
   return <div className="miracle-intro" onAnimationEnd={event => {
