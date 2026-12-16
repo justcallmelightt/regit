@@ -52,7 +52,7 @@ export function recapIdentities(recap: Recap): Identity[] {
     id: 'steady' as const, ko: '꾸준한 기록자', en: 'The steady recorder',
     evidence: [`${sustainedMonths}개월에 걸쳐 매달 4일 이상 기여했어요.`, `You contributed on at least four days in ${sustainedMonths} months.`],
   });
-  return matches.length ? matches.slice(0, 3) : [{ id: 'notes' as const, ko: '올해의 기록', en: 'Your field notes', evidence: [`${activeMonths}개월 동안 ${recap.activeDays}일에 기록을 남겼어요.`, `You contributed on ${recap.activeDays} days across ${activeMonths} months.`] }];
+  return matches.length ? matches : [{ id: 'notes' as const, ko: '올해의 기록', en: 'Your field notes', evidence: [`${activeMonths}개월 동안 ${recap.activeDays}일에 기록을 남겼어요.`, `You contributed on ${recap.activeDays} days across ${activeMonths} months.`] }];
 }
 
 export function recapIdentity(recap: Recap): Identity {

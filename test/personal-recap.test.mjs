@@ -44,7 +44,7 @@ test('each review link lands on its named identity', async () => {
   }
 });
 
-test('additional identities follow the existing priority and stop after three matches', async () => {
+test('additional identities include every match in the existing priority order', async () => {
   const { recapIdentities } = await import('../lib/personal-recap.ts');
   const { identityPreviews } = await import('../lib/demo.ts');
   const recap = { ...identityPreviews.burst, ...{
@@ -52,7 +52,7 @@ test('additional identities follow the existing priority and stop after three ma
     externalPRs: { count: 20, repositories: 5 },
     repos: identityPreviews.explore.repos,
   } };
-  assert.deepEqual(recapIdentities(recap).map(({id})=>id), ['contributor', 'world', 'burst']);
+  assert.deepEqual(recapIdentities(recap).map(({id})=>id), ['contributor', 'world', 'burst', 'explore', 'steady']);
   assert.deepEqual(recapIdentities(identityPreviews.notes).map(({id})=>id), ['notes']);
 });
 
