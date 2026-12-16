@@ -6,6 +6,26 @@ import { Mark } from './mark';
 import { drawMotif } from './recap-art';
 
 type SceneProps = { en: boolean; reduce: boolean | null };
+export function MiracleIntro({ en }: { en: boolean }) {
+  const [finished, setFinished] = useState(false);
+  const message = en ? 'Your work reached the world.' : '당신의 기록이 세상에 닿았습니다.';
+  if (finished) return null;
+
+  return <div className="miracle-intro" onAnimationEnd={event => {
+    if (event.target === event.currentTarget) setFinished(true);
+  }}>
+    <p className="miracle-intro-message" aria-label={message}>
+      {Array.from(message, (letter, index) => (
+        <span key={index} aria-hidden="true" style={{ animationDelay: `${1.7 + index * 2.1 / (message.length - 1)}s` }}>{letter}</span>
+      ))}
+      <i aria-hidden="true" />
+    </p>
+    <button className="miracle-intro-skip" onClick={() => setFinished(true)}>
+      {en ? 'Skip intro' : '연출 건너뛰기'} <span aria-hidden="true">→</span>
+    </button>
+  </div>;
+}
+
 export function IdentityScene({ identity, daily, en, reduce, additional, onSave }: SceneProps & { identity: Identity; daily: number[]; additional?: boolean; onSave: () => void }) {
   const rarity = identityRarityLabel(identity.id, en);
   const canvas = useRef<HTMLCanvasElement>(null);

@@ -2,7 +2,7 @@
 import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from 'react';
 import {AnimatePresence,LayoutGroup,motion,useReducedMotion} from 'motion/react';
 import { Mark } from '@/components/mark';
-import { IdentityScene } from '@/components/personal-scenes';
+import { IdentityScene, MiracleIntro } from '@/components/personal-scenes';
 import { palettes, saveRecapPoster } from '@/components/recap-art';
 import { recapIdentities } from '@/lib/personal-recap';
 import {gsap} from 'gsap';
@@ -126,4 +126,6 @@ return <LayoutGroup id="regit-recap"><main>{!started?<div className="landing" re
   <a href={repositoryUrl} target="_blank" rel="noopener noreferrer">
     <span aria-hidden="true">☆</span> {en ? 'Support on GitHub' : 'GitHub에서 응원하기'}
   </a>
-</section></>}</div></motion.section></AnimatePresence><div className="story-controls"><button onClick={back} disabled={scenes[index]==='opening'} aria-label={en?'Previous scene':'이전 장면'}>←</button><span className="page-position"><Num key={index} value={index+1} pad={2} roll={index===0||index===4||index===scenes.length-1}/> <i>/</i> {String(scenes.length).padStart(2,'0')}</span><button onClick={advance} disabled={index===scenes.length-1} aria-label={en?'Next scene':'다음 장면'}>→</button></div><div className="drag-hint">{en?'Swipe or use arrow keys':'스와이프 또는 방향키로 이동'}</div></div>}{toast&&<div className="toast" role="status">{toast}</div>}</main></LayoutGroup>}
+</section></>}</div></motion.section></AnimatePresence>
+{scenes[index]==='type' && identity.id==='world' && !reduce && <MiracleIntro key={index} en={en} />}
+<div className="story-controls"><button onClick={back} disabled={scenes[index]==='opening'} aria-label={en?'Previous scene':'이전 장면'}>←</button><span className="page-position"><Num key={index} value={index+1} pad={2} roll={index===0||index===4||index===scenes.length-1}/> <i>/</i> {String(scenes.length).padStart(2,'0')}</span><button onClick={advance} disabled={index===scenes.length-1} aria-label={en?'Next scene':'다음 장면'}>→</button></div><div className="drag-hint">{en?'Swipe or use arrow keys':'스와이프 또는 방향키로 이동'}</div></div>}{toast&&<div className="toast" role="status">{toast}</div>}</main></LayoutGroup>}
