@@ -388,3 +388,23 @@
 @media(max-width:700px) {
   .final-support { margin-top:9px; font-size:11px; }
 }
+
+.identity-world .identity-label .identity-rarity {
+  position:relative;
+  overflow:hidden;
+}
+.identity-world .identity-label .identity-rarity::before {
+  position:absolute;
+  inset:0;
+  content:"";
+  background:linear-gradient(108deg, transparent 28%, rgba(255,255,255,.28) 48%, transparent 67%);
+  pointer-events:none;
+  animation:identity-miracle-shine 3.2s cubic-bezier(.22,1,.36,1) infinite;
+}
+@keyframes identity-miracle-shine {
+  0%,58% { transform:translateX(-125%); }
+  82%,100% { transform:translateX(125%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .identity-world .identity-label .identity-rarity::before { display:none; }
+}

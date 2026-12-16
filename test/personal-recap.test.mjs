@@ -52,20 +52,20 @@ test('additional identities include every match in the existing priority order',
     externalPRs: { count: 20, repositories: 5 },
     repos: identityPreviews.explore.repos,
   } };
-  assert.deepEqual(recapIdentities(recap).map(({id})=>id), ['contributor', 'world', 'burst', 'explore', 'steady']);
+  assert.deepEqual(recapIdentities(recap).map(({id})=>id), ['contributor', 'world', 'stars', 'burst', 'explore', 'steady']);
   assert.deepEqual(recapIdentities(identityPreviews.notes).map(({id})=>id), ['notes']);
 });
 
 
-test('star tiers are exclusive at 49, 50, 999 and 1000 stars', async () => {
+test('star tiers both apply at 1000 and meet boundaries at 49, 50, 999 and 1000 stars', async () => {
   const { recapIdentities, identityRarityLabel } = await import('../lib/personal-recap.ts');
-  for (const [count, expected] of [[49, []], [50, ['stars']], [999, ['stars']], [1000, ['world']]]) {
+  for (const [count, expected] of [[49, []], [50, ['stars']], [999, ['stars']], [1000, ['world', 'stars']]]) {
     const ids = recapIdentities({ ...demo, projectStars: { name: 'atlas', count } })
       .map(({ id }) => id).filter(id => id === 'stars' || id === 'world');
     assert.deepEqual(ids, expected);
   }
   assert.deepEqual(['world', 'stars', 'contributor', 'explore', 'steady'].map(id => identityRarityLabel(id)),
-    ['극히 희귀', '꽤 희귀', '희귀', '다소 희귀', undefined]);
+    ['기적', '꽤 희귀', '희귀', '다소 희귀', undefined]);
 });
 
 test('exploration requires 50 percent and retains the ten-commit minimum', () => {
