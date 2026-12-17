@@ -216,7 +216,6 @@
 .scene-comeback .comeback-timeline .comeback-mark{background:var(--heat-color,#40c463);border-color:var(--heat-color,#40c463)}
 
 /* A recorded return opens the colour chapter from the actual day marker. */
-.story[data-scene="comeback"],.scene-comeback{background:#050505}
 .scene-comeback .scene-inner{z-index:1}
 .comeback-backdrop{position:absolute;inset:0;z-index:0;background:#2448e8;pointer-events:none;will-change:clip-path}
 .scene-comeback .comeback-timeline{position:relative;z-index:2;max-width:980px;gap:clamp(5px,.9vw,12px);margin:0 0 clamp(30px,5vh,54px)}
