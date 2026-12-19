@@ -8,18 +8,31 @@ import { drawMotif } from './recap-art';
 type SceneProps = { en: boolean; reduce: boolean | null };
 export function MiracleIntro({ en }: { en: boolean }) {
   const [finished, setFinished] = useState(false);
-  const message = en ? 'You contributed to this world.' : '당신은 이 세상에 기여했습니다.';
+  const messages = [
+    { opening: en ? 'Your identity is' : '당신의 유형은', ending: en ? ' special.' : ' 특별합니다.', start: .9, resume: 3.65, end: 4.45, fade: 5.3 },
+    { opening: en ? 'You' : '당신은', ending: en ? ' contributed to the world.' : ' 세상에 기여했습니다.', start: 6.25, resume: 9, end: 10.5, fade: 11.4 },
+  ];
   if (finished) return null;
 
   return <div className="miracle-intro" onAnimationEnd={event => {
     if (event.target === event.currentTarget) setFinished(true);
   }}>
-    <p className="miracle-intro-message" aria-label={message}>
-      {Array.from(message, (letter, index) => (
-        <span key={index} aria-hidden="true" style={{ animationDelay: `${1.7 + index * 2.1 / (message.length - 1)}s` }}>{letter}</span>
-      ))}
-      <i aria-hidden="true" />
-    </p>
+    {messages.map(({ opening, ending, start, resume, end, fade }, messageIndex) => (
+      <p key={messageIndex} className="miracle-intro-message" aria-label={opening + ' ...' + ending}
+        style={{ animationDelay: `${fade}s` }}>
+        {Array.from(opening, (letter, index) => (
+          <span key={index} aria-hidden="true" style={{ animationDelay: `${start + index * .75 / Math.max(opening.length - 1, 1)}s` }}>{letter}</span>
+        ))}
+        {' '}
+        {Array.from('...', (dot, index) => (
+          <span key={`dot-${index}`} aria-hidden="true" style={{ animationDelay: `${resume - 1.9 + index * .15}s` }}>{dot}</span>
+        ))}
+        {Array.from(ending, (letter, index) => (
+          <span key={opening.length + index} aria-hidden="true" style={{ animationDelay: `${resume + index * (end - resume) / Math.max(ending.length - 1, 1)}s` }}>{letter}</span>
+        ))}
+        <i aria-hidden="true" style={{ animationDelay: `${start}s` }} />
+      </p>
+    ))}
     <button className="miracle-intro-skip" onClick={() => setFinished(true)}>
       {en ? 'Skip intro' : '연출 건너뛰기'} <span aria-hidden="true">→</span>
     </button>

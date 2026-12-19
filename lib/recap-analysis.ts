@@ -4,7 +4,7 @@ import {findComeback} from './story-moments.ts';
 type CalendarDay = {date:string;contributionCount:number;color?:string};
 type RepositoryContribution = {
   contributions:{totalCount:number};
-  repository:{name:string;description:string|null;isPrivate?:boolean;primaryLanguage:{name:string}|null;packageJson?:{text:string}|null;requirements?:{text:string}|null};
+  repository:{name:string;description:string|null;isPrivate?:boolean;owner?:{login:string};primaryLanguage:{name:string}|null;packageJson?:{text:string}|null;requirements?:{text:string}|null};
 };
 
 const packages:Record<string,string>={
@@ -68,6 +68,7 @@ export function normalize(login:string,year:number,user:NonNullable<GraphQLResul
     .sort((a,b)=>b.contributions.totalCount-a.contributions.totalCount);
   const repos=repoContributions.slice(0,3).map(item=>({
     name:item.repository.name,
+    owner:item.repository.owner?.login,
     description:item.repository.description||'커밋 기여가 기록된 저장소',
     count:item.contributions.totalCount,
   }));

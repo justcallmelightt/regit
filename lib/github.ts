@@ -21,7 +21,7 @@ const query = `query YearRecap($login: String!, $from: DateTime!, $to: DateTime!
       commitContributionsByRepository(maxRepositories: 20) {
         contributions { totalCount }
         repository {
-          name description isPrivate primaryLanguage { name }
+          name description isPrivate owner { login } primaryLanguage { name }
           packageJson: object(expression: "HEAD:package.json") { ... on Blob { text } }
           requirements: object(expression: "HEAD:requirements.txt") { ... on Blob { text } }
         }
@@ -52,4 +52,4 @@ async function fetchRecap(login:string,year:number):Promise<Recap>{
   return normalize(login,year,result.data?.user??null);
 }
 
-export const getRecap=unstable_cache(fetchRecap,['github-recap-v4'],{revalidate:3600});
+export const getRecap=unstable_cache(fetchRecap,['github-recap-v5'],{revalidate:3600});
