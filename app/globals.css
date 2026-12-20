@@ -520,3 +520,48 @@
   line-height:1.5;
   color:#454545;
 }
+
+/* The selected year has its own color and typography, independent of Identity. */
+.hero-year {
+  display:grid;
+  align-items:center;
+  justify-items:end;
+  min-width:0;
+  overflow:hidden;
+  font-size:clamp(125px,21vw,315px);
+  font-weight:650;
+  letter-spacing:-.09em;
+  line-height:.9;
+  padding:12px 8px 24px 0;
+  font-variant-numeric:tabular-nums;
+}
+.hero-year > span { display:block; }
+@media(min-width:851px) {
+  .hero-grid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:clamp(10px,2vw,36px); }
+  .hero-copy { width:100%; min-width:0; }
+  .hero-title { font-size:clamp(58px,8.3vw,140px); }
+}
+@media(max-width:850px) {
+  .hero-grid { flex-direction:column; align-items:stretch; justify-content:center; gap:18px; }
+  .hero-year { order:-1; justify-items:start; font-size:clamp(76px,18vw,140px); padding:0 0 8px; }
+}
+.story[data-scene="opening"], .scene-opening {
+  background:var(--year-color);
+  color:#fff;
+}
+.story[data-scene="opening"] .story-header,
+.story[data-scene="opening"] .story-controls,
+.story[data-scene="opening"] .drag-hint,
+.scene-opening h2, .scene-opening h2 em, .scene-opening .scene-caption { color:#fff; }
+.story[data-scene="opening"] .story-progress button span { background:#ffffff66; }
+.story[data-scene="opening"] .story-progress button .filled { background:#fff; }
+.opening-year-mark {
+  font-size:clamp(100px,19vw,270px);
+  font-weight:680;
+  line-height:.86;
+  letter-spacing:-.085em;
+  margin-bottom:clamp(20px,4vw,50px);
+}
+.scene-opening h2 { font-size:clamp(44px,7vw,105px); }
+.final-year-signature { display:flex; align-items:baseline; gap:14px; }
+.final-year-signature > span { color:var(--year-color); font-size:clamp(32px,5vw,68px); font-weight:680; letter-spacing:-.07em; line-height:1; }
