@@ -1,36 +1,36 @@
 # re:git.
 
-English · [한국어](./README.ko.md)
+[English](./README.en.md) · 한국어
 
-**Your year in code, reimagined.**
+**개발자로서의 한 해를, 새롭게.**
 
-[**Explore your 2026 recap →**](https://regit0.vercel.app/)
+[**나의 2026년 돌아보기 →**](https://regit0.vercel.app/)
 
 ![re:git.](./assets/regit.png)
 
-re:git. turns a year of GitHub activity into a story you can step through. Inspired by Spotify Wrapped and Apple Music Replay, it brings that year-end ritual to the way developers work.
+re:git.은 GitHub에 남긴 한 해의 활동을 한 장면씩 펼쳐 보여주는 개발자 연말 결산입니다. Spotify Wrapped와 Apple Music Replay에서 영감을 받아, 음악으로 한 해를 돌아보듯 내가 코드를 쓰고 프로젝트를 만들어 온 시간도 돌아볼 수 있게 했습니다.
 
-## A year worth looking back on
+## 한 해를 돌아보는 네 가지 장면
 
-Enter your GitHub username and pick a year. You can also take the sample recap for a spin.
+GitHub 사용자 이름을 입력하고 연도를 골라 보세요. 샘플 결산으로 먼저 둘러볼 수도 있습니다.
 
-- **Your activity** — See your contribution calendar, busiest day, and longest streak.
-- **Your projects** — Revisit the public repositories you contributed to and see the languages and tools reflected in them.
-- **Your Identity** — Discover the types your activity patterns match, see what earned each one, and save a poster.
-- **Your recap** — Move through animated scenes, then save a recap image or share a link.
+- **나의 활동** — 기여 달력에서 기록이 이어진 흐름과 가장 활발했던 하루, 최장 연속 활동을 돌아봅니다.
+- **나의 프로젝트** — 기여했던 공개 저장소를 다시 만나고, 그곳에 남은 언어와 도구를 살펴봅니다.
+- **나의 Identity** — 활동 패턴에 해당하는 유형과 선정 조건을 확인하고, 마음에 드는 포스터를 저장합니다.
+- **나의 결산** — 움직이는 장면으로 한 해를 감상하고, 결산을 이미지로 저장하거나 링크로 공유합니다.
 
-Some years are built on a steady rhythm. Others come down to a few days or projects you still remember. re:git. was made to celebrate those differences. Your Identity reflects patterns in your GitHub activity, and every recap tells its own story.
+꾸준히 쌓은 날도, 유난히 몰입했던 프로젝트도 각자의 한 해를 이룹니다. re:git.은 이런 차이를 기념하기 위해 만들었습니다. Identity는 GitHub 활동에 나타난 패턴을 담고, 결산은 그 기록을 각자의 이야기로 펼쳐 보여줍니다.
 
-## Why I made re:git.
+## re:git.을 만든 이유
 
-I started re:git. while studying New Media Software at Mirim Meister High School in South Korea. I looked forward to seeing my year in music and wondered what it would feel like to revisit a year of building things in the same way. I wanted the recap to feel like an occasion you could share.
+미림마이스터고등학교 뉴미디어소프트웨어과에 재학하며, 해마다 즐겨 보던 음악 결산처럼 코드를 쓰고 무언가를 만들었던 시간도 돌아볼 수 있으면 좋겠다고 생각했습니다. 한 해를 되짚는 순간 자체가 즐겁고, 그 기록을 누군가와 나눌 수 있는 경험을 만들고 싶었습니다.
 
-[Read the development story on Velog (Korean) →](https://velog.io/@justcallmelight_/regit)
+[Velog에서 개발 이야기 읽기 →](https://velog.io/@justcallmelight_/regit)
 
-## Support re:git.
+## re:git. 응원하기
 
-If you enjoyed revisiting your year, a GitHub star is a welcome way to support the project.
+한 해를 돌아보는 시간이 즐거웠다면, GitHub Star로 가볍게 응원해 주세요.
 
 ---
 
-Designed and developed by [Light](https://github.com/justcallmelightt).
+[권율](https://github.com/justcallmelightt)이 디자인하고 개발했습니다.
