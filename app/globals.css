@@ -511,3 +511,12 @@
   font-weight:550;
   letter-spacing:-.02em;
 }
+
+.browser-recommendation-safari {
+  display:inline-block;
+  margin-top:8px;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.5;
+  color:#454545;
+}
