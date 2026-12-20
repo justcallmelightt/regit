@@ -408,7 +408,7 @@
   z-index:-1;
   background:linear-gradient(108deg, transparent 12%, #d9a2ff33 29%, #ffc87880 43%, #fff2b599 50%, #ffd18b66 58%, transparent 84%);
   pointer-events:none;
-  animation:identity-miracle-shine 2.4s ease-in-out infinite;
+  animation:identity-miracle-shine 1.5s ease-in-out infinite;
 }
 @keyframes identity-miracle-shine {
   0% { transform:translateX(-110%); }
