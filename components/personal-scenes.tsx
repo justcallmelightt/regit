@@ -42,7 +42,6 @@ export function MiracleIntro({ en }: { en: boolean }) {
 export function IdentityScene({ identity, daily, en, reduce, additional, onSave }: SceneProps & { identity: Identity; daily: number[]; additional?: boolean; onSave: () => void }) {
   const rarity = identityRarityLabel(identity.id, en);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [paused, setPaused] = useState(false);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const x = useSpring(pointerX, { stiffness: 220, damping: 30 });
@@ -57,8 +56,8 @@ export function IdentityScene({ identity, daily, en, reduce, additional, onSave 
   useEffect(() => {
     const ctx = canvas.current?.getContext('2d');
     if (!ctx) return;
-    if (reduce || paused) {
-      drawMotif(ctx, identity.id, daily, reduce ? undefined : elapsed.current);
+    if (reduce) {
+      drawMotif(ctx, identity.id, daily);
       return;
     }
     let frame = 0;
@@ -74,10 +73,10 @@ export function IdentityScene({ identity, daily, en, reduce, additional, onSave 
     }
     frame = requestAnimationFrame(render);
     return () => cancelAnimationFrame(frame);
-  }, [identity.id, daily, paused, reduce]);
+  }, [identity.id, daily, reduce]);
   const illuminateFromButton = (button: HTMLButtonElement) => {
     const art = canvas.current?.getBoundingClientRect();
-    if (identity.id !== 'steady' || reduce || paused || !art?.width || !art.height) return;
+    if (identity.id !== 'steady' || reduce || !art?.width || !art.height) return;
     const bounds = button.getBoundingClientRect();
     const origin = {
       x: (bounds.left + bounds.width / 2 - art.left) * 720 / art.width,
@@ -88,24 +87,21 @@ export function IdentityScene({ identity, daily, en, reduce, additional, onSave 
   };
   const clearButtonLight = () => { lightTarget.current = null; };
   return <article className={`personal-identity identity-${identity.id}`}>
-    <button type="button" className="identity-art-control" disabled={!!reduce}
-      aria-label={en ? 'Pause graphic motion' : '그래픽 움직임 일시 정지'} aria-pressed={paused}
+    <div className="identity-art-region"
       onPointerMove={event => {
-        if (reduce || paused || event.pointerType === 'touch') return;
+        if (reduce || event.pointerType === 'touch') return;
         const bounds = event.currentTarget.getBoundingClientRect();
         if (identity.id === 'steady') return;
         pointerX.set((event.clientX - bounds.left - bounds.width / 2) * .085);
         pointerY.set((event.clientY - bounds.top - bounds.height / 2) * .085);
       }}
-      onPointerLeave={resetPointer}
-      onClick={() => { lightTarget.current = null; light.current.strength = 0; resetPointer(); setPaused(value => !value); }}>
+      onPointerLeave={resetPointer}>
       <motion.span className="identity-art-pointer" style={reduce ? undefined : { x, y }}>
-        <span className="identity-art-loop" data-paused={paused}>
+        <span className="identity-art-loop">
           <canvas width={720} height={540} className={reduce ? 'identity-art' : 'identity-art identity-art-animated'} ref={canvas} aria-hidden="true" />
         </span>
       </motion.span>
-      {!reduce && <span className="identity-art-state" aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span>}
-    </button>
+    </div>
     <div className="identity-copy">
       <p className="personal-label identity-label"><Mark /><span>{additional ? (en ? 'Also reflected in your year' : '함께 나타난 유형') : 'Identity'}</span>{rarity && <span className="identity-rarity">{rarity}</span>}</p>
       <h2>{en ? identity.en : identity.ko}</h2>
