@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { demo } from '../lib/demo.ts';
-import { peakMoment, recapIdentity } from '../lib/personal-recap.ts';
+import { identityCriteriaLabel, identityRarityLabel, peakMoment, recapIdentities, recapIdentity } from '../lib/personal-recap.ts';
 
 test('peak comparison uses active-day average and suppresses thin or ordinary results', () => {
   const peak = peakMoment(demo);
@@ -52,7 +52,7 @@ test('additional identities include every match in the existing priority order',
     externalPRs: { count: 20, repositories: 5 },
     repos: identityPreviews.explore.repos,
   } };
-  assert.deepEqual(recapIdentities(recap).map(({id})=>id), ['contributor', 'world', 'stars', 'burst', 'explore', 'steady']);
+  assert.deepEqual(recapIdentities(recap).map(({id})=>id), ['contributor', 'world', 'stars', 'burst', 'explore', 'focus', 'steady']);
   assert.deepEqual(recapIdentities(identityPreviews.notes).map(({id})=>id), ['notes']);
 });
 
@@ -74,6 +74,21 @@ test('exploration requires 50 percent and retains the ten-commit minimum', () =>
   assert.equal(recapIdentity(withCounts(100, 50)).id, 'explore');
   assert.notEqual(recapIdentity(withCounts(100, 49)).id, 'explore');
   assert.notEqual(recapIdentity(withCounts(18, 9)).id, 'explore');
+});
+
+test('focus requires 30 percent, at least 40 monthly contributions and 15 active days', () => {
+  const hasFocus = (total, months, activeDays = 15) => recapIdentities({
+    ...demo, total, months, activeDays, repos: [],
+  }).some(({ id }) => id === 'focus');
+
+  assert.equal(hasFocus(200, [60, 50, 50, 40]), true);
+  assert.equal(hasFocus(200, [59, 51, 50, 40]), false);
+  assert.equal(hasFocus(100, [40, 30, 30]), true);
+  assert.equal(hasFocus(100, [39, 31, 30]), false);
+  assert.equal(hasFocus(200, [60, 50, 50, 40], 14), false);
+  assert.match(identityCriteriaLabel('focus'), /전체의 30% 이상/);
+  assert.match(identityCriteriaLabel('focus', true), /30% of the year’s total/);
+  assert.equal(identityRarityLabel('focus'), undefined);
 });
 
 test('steady requires seven months with at least four active days each', () => {
