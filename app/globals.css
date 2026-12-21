@@ -45,8 +45,9 @@
 .scene-comeback .scene-inner,.scene-stack .scene-inner{width:min(100% - 64px,1120px)}
 .scene-comeback .scene-overline,.scene-stack .scene-overline{color:#d5ddff}
 .comeback-heading{max-width:1080px;font-size:clamp(64px,9vw,148px)!important;font-weight:650!important;line-height:.96!important;letter-spacing:-.065em!important;margin:26px 0 50px!important}
-.comeback-heading>span{display:block;font-size:1.25em;line-height:.9;margin-bottom:12px}
-.comeback-heading small{font-size:.32em;vertical-align:.22em;letter-spacing:-.04em;margin-left:.12em}
+.comeback-heading>span{display:block;line-height:inherit;margin-bottom:12px}
+.comeback-heading .number-digits{font-size:1.65em;font-weight:600;line-height:.7}
+.comeback-heading small{font-size:inherit;vertical-align:baseline;letter-spacing:inherit}
 .comeback-heading em,.stack-heading em{color:#fff!important;font-weight:400!important}
 .comeback-timeline{display:flex;gap:clamp(5px,1vw,12px);align-items:center;max-width:940px}
 .comeback-timeline span{flex:1;max-width:32px;aspect-ratio:1;border:1px solid #fff;border-radius:2px}
@@ -109,7 +110,7 @@
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .number-digits,.number-visual{display:inline-flex;align-items:baseline;white-space:nowrap;font-variant-numeric:tabular-nums}
 .number-place{display:inline-flex;align-items:baseline}
-.digit-window{display:inline-block;overflow:hidden;width:.62em;height:1.12em;line-height:1.12em;vertical-align:bottom}
+.digit-window{display:inline-block;overflow:visible;clip-path:inset(0 -.15em);width:.62em;height:1.12em;line-height:1.12em;vertical-align:bottom}
 .digit-track{display:flex;flex-direction:column;width:100%;line-height:1em;will-change:transform}
 .digit-track>span{display:block;flex:0 0 1.12em;width:100%;height:1.12em;line-height:1.12em;text-align:center}
 .number-comma{display:inline-block;width:.28em;text-align:center}
