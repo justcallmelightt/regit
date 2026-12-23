@@ -135,8 +135,13 @@ export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], dai
   ctx.restore();
 }
 
+// The font is split by character range, so load the ranges a canvas needs before drawing.
+export async function loadPosterFont(text: string) {
+  await document.fonts.load('700 40px Pretendard', text);
+}
+
 export async function saveRecapPoster(recap: import('../lib/demo').Recap, identity: Identity, en: boolean) {
-  await document.fonts.ready;
+  await loadPosterFont(`re:git ${recap.year} / @${recap.username} ${en ? identity.en : identity.ko} ${identity.evidence[en ? 1 : 0]} 샘플 데이터 SAMPLE DATA GitHub / Lightframe`);
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
   canvas.height = 1920;

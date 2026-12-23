@@ -10,7 +10,11 @@ const securityHeaders=[
 ];
 
 const nextConfig:NextConfig={
-  async headers(){return [{source:'/(.*)',headers:securityHeaders}];}
+  async headers(){return [
+    {source:'/(.*)',headers:securityHeaders},
+    // The folder name carries the font version, so its files never change.
+    {source:'/fonts/pretendard-1.3.9/:file*',headers:[{key:'Cache-Control',value:'public, max-age=31536000, immutable'}]},
+  ];}
 };
 
 export default nextConfig;
