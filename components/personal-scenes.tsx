@@ -13,12 +13,13 @@ export function MiracleIntro({ en }: { en: boolean }) {
     { opening: en ? 'You' : '당신은', ending: en ? ' contributed to the world.' : ' 세상에 기여했습니다.', start: 6.25, resume: 9, end: 10.5, fade: 12 },
   ];
   if (finished) return null;
+  const finale = messages[messages.length - 1];
 
   return <div className="miracle-intro" onAnimationEnd={event => {
     if (event.target === event.currentTarget) setFinished(true);
   }}>
     {messages.map(({ opening, ending, start, resume, end, fade }, messageIndex) => (
-      <p key={messageIndex} className={messageIndex === messages.length - 1 ? 'miracle-intro-message miracle-intro-finale' : 'miracle-intro-message'} aria-label={opening + ' ...' + ending}
+      <p key={messageIndex} className="miracle-intro-message" aria-label={opening + ' ...' + ending}
         style={{ '--miracle-fade': `${fade}s` } as CSSProperties}>
         {Array.from(opening, (letter, index) => (
           <span key={index} aria-hidden="true" style={{ animationDelay: `${start + index * .75 / Math.max(opening.length - 1, 1)}s` }}>{letter}</span>
@@ -33,6 +34,12 @@ export function MiracleIntro({ en }: { en: boolean }) {
         <i aria-hidden="true" style={{ animationDelay: `${start}s` }} />
       </p>
     ))}
+    <p className="miracle-intro-message miracle-intro-light" aria-hidden="true" style={{ '--miracle-fade': `${finale.fade}s` } as CSSProperties}>
+      {Array.from(finale.opening, (letter, index) => <span key={index}>{letter}</span>)}
+      {' '}
+      {Array.from('...' + finale.ending, (letter, index) => <span key={`rest-${index}`}>{letter}</span>)}
+      <i style={{ background: 'none' }} />
+    </p>
     <button className="miracle-intro-skip" onClick={() => setFinished(true)}>
       {en ? 'Skip intro' : '연출 건너뛰기'} <span aria-hidden="true">→</span>
     </button>

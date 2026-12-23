@@ -415,21 +415,7 @@
   line-height:1.12;
   letter-spacing:-.02em;
   text-align:center;
-  /* The fill comes from the background so that light can pass through the letters. */
-  background-color:currentColor;
-  background-clip:text;
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
   animation:miracle-message-out .7s var(--miracle-fade) ease-in both, miracle-gild 9.6s .9s linear both;
-}
-/* The same light as the Miracle badge, passing once. The image is 3.2 times as wide as the
-   text, with the badge gradient in its middle, to match the badge's -110% to 110% travel. */
-.miracle-intro-finale {
-  background-image:linear-gradient(108deg, transparent 38.1%, #d9a2ff33 43.4%, #ffc87880 47.8%, #fff2b599 50%, #ffd18b66 52.5%, transparent 60.6%);
-  background-size:320% 100%;
-  background-position:100% 0;
-  background-repeat:no-repeat;
-  animation:miracle-message-out .7s var(--miracle-fade) ease-in both, miracle-gild 9.6s .9s linear both, miracle-shine-once 1.5s 11.2s ease-in-out both;
 }
 .miracle-intro-message span {
   animation:miracle-keystroke .01s step-end both;
@@ -442,6 +428,19 @@
   background:currentColor;
   animation:miracle-cursor .75s 1.7s step-end infinite both;
 }
+/* The same light as the Miracle badge, passing once over a copy of the finished sentence.
+   The image is 3.2 times as wide as the text, with the badge gradient in its middle, to match
+   the badge's -110% to 110% travel. The typed letters stay plain text underneath. */
+.miracle-intro-light {
+  color:transparent;
+  background:linear-gradient(108deg, transparent 38.1%, #d9a2ff33 43.4%, #ffc87880 47.8%, #fff2b599 50%, #ffd18b66 52.5%, transparent 60.6%) 100% 0 / 320% 100% no-repeat;
+  background-clip:text;
+  -webkit-background-clip:text;
+  pointer-events:none;
+  animation:miracle-message-out .7s var(--miracle-fade) ease-in both, miracle-shine-once 1.5s 11.2s ease-in-out both;
+  filter:drop-shadow(0 0 10px #ffc76e);
+}
+.miracle-intro-light span, .miracle-intro-light i { animation:none; }
 .miracle-intro-skip {
   position:absolute;
   inset-inline-end:clamp(20px,5vw,80px);
@@ -470,13 +469,12 @@
   0%,88.554% { opacity:1; }
   92.169%,100% { opacity:0; visibility:hidden; }
 }
-/* Visibility, not opacity: a letter in its own layer would be left out of the text fill. */
-@keyframes miracle-keystroke { from { visibility:hidden; } to { visibility:visible; } }
+/* Opacity, not visibility: browsers can stop updating animations on hidden letters. */
+@keyframes miracle-keystroke { from { opacity:0; } to { opacity:1; } }
 @keyframes miracle-gild { from { color:#fff; } to { color:#ffd18b; } }
 @keyframes miracle-shine-once {
-  0% { background-position:100% 0; filter:drop-shadow(0 0 0 #ffc76e00); }
-  24% { filter:drop-shadow(0 0 12px #ffc76e70); }
-  48%,100% { background-position:0 0; filter:drop-shadow(0 0 0 #ffc76e00); }
+  0% { background-position:100% 0; }
+  48%,100% { background-position:0 0; }
 }
 @keyframes miracle-message-out { from { opacity:1; } to { opacity:0; } }
 @keyframes miracle-cursor { 0%,100% { opacity:0; } 1%,55% { opacity:1; } 56% { opacity:0; } }
