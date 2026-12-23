@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 import { identityCriteriaLabel, identityRarityLabel, type Identity } from '../lib/personal-recap';
 import { Mark } from './mark';
@@ -10,7 +10,7 @@ export function MiracleIntro({ en }: { en: boolean }) {
   const [finished, setFinished] = useState(false);
   const messages = [
     { opening: en ? 'Your identity is' : '당신의 유형은', ending: en ? ' special.' : ' 특별합니다.', start: .9, resume: 3.65, end: 4.45, fade: 5.3 },
-    { opening: en ? 'You' : '당신은', ending: en ? ' contributed to the world.' : ' 세상에 기여했습니다.', start: 6.25, resume: 9, end: 10.5, fade: 11.4 },
+    { opening: en ? 'You' : '당신은', ending: en ? ' contributed to the world.' : ' 세상에 기여했습니다.', start: 6.25, resume: 9, end: 10.5, fade: 12 },
   ];
   if (finished) return null;
 
@@ -18,8 +18,8 @@ export function MiracleIntro({ en }: { en: boolean }) {
     if (event.target === event.currentTarget) setFinished(true);
   }}>
     {messages.map(({ opening, ending, start, resume, end, fade }, messageIndex) => (
-      <p key={messageIndex} className="miracle-intro-message" aria-label={opening + ' ...' + ending}
-        style={{ animationDelay: `${fade}s` }}>
+      <p key={messageIndex} className={messageIndex === messages.length - 1 ? 'miracle-intro-message miracle-intro-finale' : 'miracle-intro-message'} aria-label={opening + ' ...' + ending}
+        style={{ '--miracle-fade': `${fade}s` } as CSSProperties}>
         {Array.from(opening, (letter, index) => (
           <span key={index} aria-hidden="true" style={{ animationDelay: `${start + index * .75 / Math.max(opening.length - 1, 1)}s` }}>{letter}</span>
         ))}
