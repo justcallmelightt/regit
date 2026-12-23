@@ -18,7 +18,6 @@
 .scene-contributions .giant-number{color:var(--orange)}
 .scene-rhythm{background:#f0f0f0}
 .month-line span,.month:nth-child(2n) .month-line span{background:#646464}
-.month:nth-child(9) .month-line span{background:var(--orange)}
 .weekday-strip span{background:#606060}
 .scene-streak{background:#ebebeb;color:var(--ink)}
 .scene-streak .scene-overline,.scene-streak .scene-caption,.scene-streak .small-meta{color:#757575}
@@ -90,7 +89,7 @@
 .input-row button,.final-actions button{background:#202020;border-color:#202020;color:#f4f4f4}
 .input-row button:hover{background:#464646}
 .scene-contributions .giant-number{color:#303030}
-.month:nth-child(9) .month-line span{background:#202020}
+.month[data-peak=true] .month-line span{background:#202020}
 .streak-dots span:last-child{background:#202020}
 .story-progress button .filled{background:#202020}
 .story[data-scene="final"] .story-progress button .filled,.story[data-scene="languages"] .story-progress button .filled{background:#f2f2f2}
