@@ -8,6 +8,25 @@ import { drawMotif } from './recap-art';
 type SceneProps = { en: boolean; reduce: boolean | null };
 export function MiracleIntro({ en }: { en: boolean }) {
   const [finished, setFinished] = useState(false);
+  const intro = useRef<HTMLDivElement>(null);
+  // Turn letters on from the intro's own clock. One short CSS animation per letter
+  // could leave a letter unpainted in the browser.
+  useEffect(() => {
+    const letters = Array.from(intro.current?.querySelectorAll<HTMLElement>('[data-at]') ?? []);
+    const clock = intro.current?.getAnimations()[0];
+    let frame = 0;
+    const type = () => {
+      const seconds = clock ? Number(clock.currentTime ?? 0) / 1000 : Infinity;
+      let waiting = false;
+      letters.forEach(letter => {
+        if (seconds >= Number(letter.dataset.at)) letter.style.visibility = 'visible';
+        else waiting = true;
+      });
+      if (waiting) frame = requestAnimationFrame(type);
+    };
+    type();
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const messages = [
     { opening: en ? 'Your identity is' : '당신의 유형은', ending: en ? ' special.' : ' 특별합니다.', start: .9, resume: 3.65, end: 4.45, fade: 5.3 },
     { opening: en ? 'You' : '당신은', ending: en ? ' contributed to the world.' : ' 세상에 기여했습니다.', start: 6.25, resume: 9, end: 10.5, fade: 12 },
@@ -15,21 +34,21 @@ export function MiracleIntro({ en }: { en: boolean }) {
   if (finished) return null;
   const finale = messages[messages.length - 1];
 
-  return <div className="miracle-intro" onAnimationEnd={event => {
+  return <div ref={intro} className="miracle-intro" onAnimationEnd={event => {
     if (event.target === event.currentTarget) setFinished(true);
   }}>
     {messages.map(({ opening, ending, start, resume, end, fade }, messageIndex) => (
       <p key={messageIndex} className="miracle-intro-message" aria-label={opening + ' ...' + ending}
         style={{ '--miracle-fade': `${fade}s` } as CSSProperties}>
         {Array.from(opening, (letter, index) => (
-          <span key={index} aria-hidden="true" style={{ animationDelay: `${start + index * .75 / Math.max(opening.length - 1, 1)}s` }}>{letter}</span>
+          <span key={index} aria-hidden="true" data-at={start + index * .75 / Math.max(opening.length - 1, 1)}>{letter}</span>
         ))}
         {' '}
         {Array.from('...', (dot, index) => (
-          <span key={`dot-${index}`} aria-hidden="true" style={{ animationDelay: `${resume - 1.9 + index * .15}s` }}>{dot}</span>
+          <span key={`dot-${index}`} aria-hidden="true" data-at={resume - 1.9 + index * .15}>{dot}</span>
         ))}
         {Array.from(ending, (letter, index) => (
-          <span key={opening.length + index} aria-hidden="true" style={{ animationDelay: `${resume + index * (end - resume) / Math.max(ending.length - 1, 1)}s` }}>{letter}</span>
+          <span key={opening.length + index} aria-hidden="true" data-at={resume + index * (end - resume) / Math.max(ending.length - 1, 1)}>{letter}</span>
         ))}
         <i aria-hidden="true" style={{ animationDelay: `${start}s` }} />
       </p>

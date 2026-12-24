@@ -417,9 +417,7 @@
   text-align:center;
   animation:miracle-message-out .7s var(--miracle-fade) ease-in both, miracle-gild 9.6s .9s linear both;
 }
-.miracle-intro-message span {
-  animation:miracle-keystroke .01s step-end both;
-}
+.miracle-intro-message [data-at] { visibility:hidden; }
 .miracle-intro-message i {
   display:inline-block;
   inline-size:.09em;
@@ -440,7 +438,7 @@
   animation:miracle-message-out .7s var(--miracle-fade) ease-in both, miracle-shine-once 1.5s 11.2s ease-in-out both;
   filter:drop-shadow(0 0 10px #ffc76e);
 }
-.miracle-intro-light span, .miracle-intro-light i { animation:none; }
+.miracle-intro-light i { animation:none; }
 .miracle-intro-skip {
   position:absolute;
   inset-inline-end:clamp(20px,5vw,80px);
@@ -469,8 +467,6 @@
   0%,88.554% { opacity:1; }
   92.169%,100% { opacity:0; visibility:hidden; }
 }
-/* Opacity, not visibility: browsers can stop updating animations on hidden letters. */
-@keyframes miracle-keystroke { from { opacity:0; } to { opacity:1; } }
 @keyframes miracle-gild { from { color:#fff; } to { color:#ffd18b; } }
 @keyframes miracle-shine-once {
   0% { background-position:100% 0; }
