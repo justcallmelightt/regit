@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import {AnimatePresence,LayoutGroup,motion,useReducedMotion} from 'motion/react';
 import { Mark } from '@/components/mark';
 import { IdentityScene, MiracleIntro } from '@/components/personal-scenes';
@@ -15,12 +15,33 @@ const contributionPalette=['#ebedf0','#9be9a8','#40c463','#30a14e','#216e39'];
 function contributionColor(count:number,githubColor?:string){if(count===0)return contributionPalette[0];if(githubColor&&/^#[0-9a-f]{6}$/i.test(githubColor))return githubColor;return contributionPalette[count<3?1:count<5?2:count<7?3:4]}
 function longestStreakIndices(daily:number[],length:number){let runStart=0,runLength=0,bestStart=0,bestLength=0;daily.forEach((count,index)=>{if(count>0){if(runLength===0)runStart=index;runLength++;if(runLength>bestLength){bestStart=runStart;bestLength=runLength}}else runLength=0});return Array.from({length:Math.min(length,bestLength)},(_,index)=>bestStart+index)}
 const techColors:Record<string,[string,string]>={'Next.js':['#080808','#fff'],React:['#087ea4','#fff'],'Tailwind CSS':['#06b6d4','#001c23'],Motion:['#6b35ff','#fff'],Vite:['#646cff','#fff'],Supabase:['#149e73','#fff'],GSAP:['#7bbf2b','#071800'],Vue:['#168b62','#fff'],Svelte:['#ff3e00','#fff'],Astro:['#ff5d01','#fff'],Python:['#3776ab','#fff'],FastAPI:['#009688','#fff'],Django:['#092e20','#fff'],Flask:['#181818','#fff'],PyTorch:['#ee4c2c','#fff'],Pandas:['#130754','#fff'],NumPy:['#4dabcf','#001820'],Firebase:['#fbbc04','#211400'],Prisma:['#2d3748','#fff'],Express:['#202020','#fff'],Three:['#111','#fff'],'Three.js':['#111','#fff']};
+const techFlowGap=8;
+// 한 벌이 왼쪽으로 완전히 빠져나간 순간에도 오른쪽 끝까지 채워지도록 필요한 벌 수를 잰다.
+function useTechFlowCopies(){
+  const laneRef=useRef<HTMLDivElement>(null);
+  const setRef=useRef<HTMLDivElement>(null);
+  const [copies,setCopies]=useState(2);
+  useLayoutEffect(()=>{
+    const lane=laneRef.current,set=setRef.current;
+    if(!lane||!set) return;
+    const measure=()=>{if(set.offsetWidth>0) setCopies(Math.max(2,Math.ceil((lane.clientWidth+techFlowGap)/(set.offsetWidth+techFlowGap))+1))};
+    measure();
+    const observer=new ResizeObserver(measure);
+    observer.observe(lane);observer.observe(set);
+    return ()=>observer.disconnect();
+  },[]);
+  return {laneRef,setRef,copies};
+}
+function TechFlowLane({reverse,duration,children}:{reverse:boolean;duration:number;children:(copy:number)=>ReactNode}){
+  const {laneRef,setRef,copies}=useTechFlowCopies();
+  return <div className="tech-flow-lane" ref={laneRef}><div className="tech-flow-track" style={{'--tech-duration':`${duration}s`,'--tech-direction':reverse?'reverse':'normal','--tech-copies':copies} as CSSProperties}>{Array.from({length:copies},(_,copy)=><div className="tech-flow-set" key={copy} ref={copy===0?setRef:undefined} aria-hidden={copy>0}>{children(copy)}</div>)}</div></div>;
+}
 function TechFlow({technologies,en,reduce}:{technologies:Recap['techStack'];en:boolean;reduce:boolean|null}){
   const [selected,setSelected]=useState<string|null>(null);
   const split=Math.ceil(technologies.length/2);
   const lanes=[technologies.slice(0,split),technologies.slice(split)].filter(lane=>lane.length>0);
   const chosen=technologies.find(tech=>tech.name===selected);
-  return <><div className="tech-flow" aria-label={en?'Technologies found in repository files':'저장소 파일에서 확인한 기술'}>{lanes.map((lane,laneIndex)=><div className="tech-flow-lane" key={laneIndex}><div className="tech-flow-track" style={{'--tech-duration':`${Math.max(14,lane.length*5)}s`,'--tech-direction':laneIndex%2?'reverse':'normal'} as CSSProperties}>{[0,1].map(copy=><div className="tech-flow-set" key={copy} aria-hidden={copy===1}>{lane.map(tech=>{const [background,foreground]=techColors[tech.name]||['#181818','#fff'];return <button type="button" className="tech-flow-tile" key={tech.name} aria-pressed={copy===0?selected===tech.name:undefined} tabIndex={copy===1?-1:0} style={{'--tech-color':background,'--tech-ink':foreground} as CSSProperties} onClick={()=>setSelected(current=>current===tech.name?null:tech.name)}><span>{tech.name}</span><small>{tech.repoCount}{en?' repos':'개 저장소'}</small></button>})}</div>)}</div></div>)}</div><p className="tech-flow-detail" aria-live="polite">{chosen?en?`${chosen.name} · found in ${chosen.repoCount} contributed public repositories`:`${chosen.name} · 기여한 공개 저장소 ${chosen.repoCount}개에서 확인`:en?'Select a technology to see its repository count.':'기술을 선택하면 확인된 저장소 수를 볼 수 있습니다.'}</p></>;
+  return <><div className="tech-flow" aria-label={en?'Technologies found in repository files':'저장소 파일에서 확인한 기술'}>{lanes.map((lane,laneIndex)=><TechFlowLane key={laneIndex} reverse={laneIndex%2===1} duration={Math.max(14,lane.length*5)}>{copy=>lane.map(tech=>{const [background,foreground]=techColors[tech.name]||['#181818','#fff'];return <button type="button" className="tech-flow-tile" key={tech.name} aria-pressed={copy===0?selected===tech.name:undefined} tabIndex={copy>0?-1:0} style={{'--tech-color':background,'--tech-ink':foreground} as CSSProperties} onClick={()=>setSelected(current=>current===tech.name?null:tech.name)}><span>{tech.name}</span><small>{tech.repoCount}{en?' repos':'개 저장소'}</small></button>})}</TechFlowLane>)}</div><p className="tech-flow-detail" aria-live="polite">{chosen?en?`${chosen.name} · found in ${chosen.repoCount} contributed public repositories`:`${chosen.name} · 기여한 공개 저장소 ${chosen.repoCount}개에서 확인`:en?'Select a technology to see its repository count.':'기술을 선택하면 확인된 저장소 수를 볼 수 있습니다.'}</p></>;
 }
 const languageRollDuration = .95;
 const languageRowInterval = languageRollDuration * .6;
