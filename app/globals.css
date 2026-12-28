@@ -550,3 +550,65 @@
 .scene-opening h2 { font-size:clamp(44px,7vw,105px); }
 .final-year-signature { display:flex; align-items:baseline; gap:14px; }
 .final-year-signature > span { color:var(--year-color); font-size:clamp(32px,5vw,68px); font-weight:680; letter-spacing:-.07em; line-height:1; }
+
+.story[data-scene="change"], .scene-change { background:#f0f0f0; color:var(--ink); }
+.story[data-scene="next"], .scene-next { background:#141414; color:#fff; }
+.story[data-scene="next"] .story-progress button span { background:#ffffff40; }
+.story[data-scene="next"] .story-progress button .filled { background:#fff; }
+.story[data-scene="next"] .drag-hint, .scene-next .scene-overline, .next-project p { color:#bdbdbd; }
+.story-chapter { text-align:left; word-break:keep-all; }
+.scene .story-chapter h2 {
+  font-size:clamp(32px,min(6vw,9svh),88px);
+  line-height:1.08;
+  letter-spacing:-.055em;
+  text-wrap:balance;
+}
+.change-months {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(18px,6vw,94px);
+  margin-top:clamp(24px,7svh,80px);
+}
+.change-months section { border-top:2px solid currentColor; padding-top:18px; }
+.change-months section:last-child { border-color:var(--year-color); }
+.change-months p, .change-months dt, .next-project p {
+  margin:0;
+  font-size:clamp(13px,1.4vw,19px);
+  line-height:1.4;
+}
+.change-months p, .change-months dt { color:#565656; }
+.change-months h3 {
+  font-size:clamp(30px,4vw,56px);
+  font-weight:570;
+  letter-spacing:-.05em;
+  margin:8px 0 clamp(16px,4svh,44px);
+}
+.change-months h3 small { font-size:14px; letter-spacing:0; margin-left:8px; }
+.change-months dl { display:flex; gap:clamp(18px,4vw,68px); margin:0; }
+.change-months dd {
+  margin:6px 0 0;
+  font-weight:620;
+  font-size:clamp(40px,min(6vw,10svh),98px);
+  line-height:1.05;
+  letter-spacing:-.055em;
+  font-variant-numeric:tabular-nums;
+}
+.change-months dd small { font-size:.42em; font-weight:500; margin-left:.08em; }
+.next-project { margin:0 0 clamp(28px,6svh,64px); }
+.next-project strong {
+  display:block;
+  margin-top:8px;
+  overflow-wrap:anywhere;
+  font-size:clamp(32px,min(7vw,10svh),100px);
+  font-weight:650;
+  line-height:1.05;
+  letter-spacing:-.05em;
+}
+.next-project small { font-size:.54em; color:#bdbdbd; font-weight:500; letter-spacing:-.02em; }
+@media(max-width:700px) {
+  .scene .story-chapter h2 { font-size:clamp(26px,7.5vw,46px); }
+  .change-months dl { flex-direction:column; }
+  .change-months h3 small { display:block; margin:4px 0 0; }
+  .change-months dd { font-size:clamp(30px,10vw,48px); }
+  .next-project strong { font-size:clamp(26px,8vw,48px); }
+}

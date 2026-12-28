@@ -1,6 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {normalize,GitHubDataError} from '../lib/recap-analysis.ts';
+import {activityComparison} from '../lib/story-moments.ts';
+
+test('compares active months across leap day and a partial month, including idle days',()=>{
+  const daily=Array(65).fill(0);
+  daily[31]=2;
+  daily[59]=27;
+  daily[64]=10;
+  assert.deepEqual(activityComparison(daily,2024),[
+    {date:Date.UTC(2024,1,1),activeDays:2,average:1,throughDay:null},
+    {date:Date.UTC(2024,2,1),activeDays:1,average:2,throughDay:5},
+  ]);
+});
+
+test('does not compare a month with itself or an empty year',()=>{
+  assert.equal(activityComparison([0,0],2025),null);
+  assert.equal(activityComparison([2,0,1],2025),null);
+});
 
 const dates=Array.from({length:365},(_,i)=>{
   const date=new Date(Date.UTC(2025,0,i+1)).toISOString().slice(0,10);
