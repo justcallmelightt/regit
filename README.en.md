@@ -27,6 +27,12 @@ I started re:git. while studying New Media Software at Mirim Meister High School
 
 [Read the development story on Velog (Korean) →](https://velog.io/@justcallmelight_/regit)
 
+## Privacy & Security
+
+Privacy and security are fundamental to how Lightframe builds its products. Real recaps use a GitHub username and year, and server-side recap results are revalidated hourly. Our policy explains storage, deletion, analytics, and rate limiting.
+
+See the [Privacy & Security Policy](./SECURITY.md#privacy--security).
+
 ## Support re:git.
 
 If you enjoyed revisiting your year, a GitHub star is a welcome way to support the project.

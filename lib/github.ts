@@ -52,4 +52,7 @@ async function fetchRecap(login:string,year:number):Promise<Recap>{
   return normalize(login,year,result.data?.user??null);
 }
 
-export const getRecap=unstable_cache(fetchRecap,['github-recap-v5'],{revalidate:3600});
+const recapLifetime=3600;
+// An expired entry is still served once while it refreshes. Keying by the hour keeps old recaps from being returned.
+const cachedRecap=unstable_cache((login:string,year:number,_hour:number)=>fetchRecap(login,year),['github-recap-v6'],{revalidate:recapLifetime});
+export const getRecap=(login:string,year:number)=>cachedRecap(login,year,Math.floor(Date.now()/(recapLifetime*1000)));
