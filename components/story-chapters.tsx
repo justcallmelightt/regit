@@ -98,6 +98,7 @@ export function NextChapter({recap, en, reduce}: ChapterProps & {recap: Recap}) 
   const percent = new Intl.NumberFormat(locale, {
     style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero',
   });
+  const change = rates?.change == null ? null : percent.format(rates.change);
   const counter = (value: string) => <GoalCounter value={value} direction={direction} reduce={reduce}/>;
   const average = (value: number | null | undefined) => value == null ? '—' :
     <>{counter(value.toFixed(1))}{!en && <small>회</small>}</>;
@@ -148,7 +149,9 @@ export function NextChapter({recap, en, reduce}: ChapterProps & {recap: Recap}) 
             </div>
             <div>
               <dt>{en ? 'Change from current pace' : '현재 속도 대비 변화'}</dt>
-              <dd>{rates?.change == null ? '—' : counter(percent.format(rates.change))}</dd>
+              <dd className="forecast-change" data-sign={change?.[0]}>
+                {change === null ? '—' : counter(change)}
+              </dd>
             </div>
           </dl>
         </motion.div>

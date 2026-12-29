@@ -691,6 +691,8 @@
   overflow-wrap:anywhere;
 }
 .forecast-goal dd { display:flex; align-items:baseline; white-space:nowrap; }
+.forecast-change[data-sign="-"] { color:#ff7177; }
+.forecast-change[data-sign="+"] { color:#4ade80; }
 .forecast-goal .digit-window { width:1ch; overflow:hidden; clip-path:none; }
 .forecast-goal .goal-static { grid-area:1/1; }
 .forecast-goal small { font-size:.55em; margin-left:.08em; }
