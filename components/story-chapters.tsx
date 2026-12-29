@@ -1,6 +1,7 @@
-import {motion} from 'motion/react';
+import {useLayoutEffect, useRef, useState} from 'react';
+import {AnimatePresence, motion, useSpring, useTransform} from 'motion/react';
 import type {Recap} from '@/lib/demo';
-import type {activityComparison} from '@/lib/story-moments';
+import {nextYearForecast, goalRates, type activityComparison} from '@/lib/story-moments';
 
 type ChapterProps = {en: boolean; reduce: boolean | null};
 
@@ -45,21 +46,116 @@ export function ChangeScene({comparison, en, reduce}: ChapterProps & {
   );
 }
 
-export function NextChapter({repo, en, reduce}: ChapterProps & {repo?: Recap['repos'][number]}) {
+function GoalDigit({digit, direction}: {digit: number; direction: number}) {
+  const target = useRef(0);
+  const position = useSpring(0, {stiffness: 440, damping: 42, restDelta: .001});
+  // The repeated zero lets a carry roll forward from 9 without crossing the other digits.
+  const y = useTransform(position, value => `${-((value % 10 + 10) % 10) * 1.12}em`);
+  useLayoutEffect(() => {
+    const previous = (target.current % 10 + 10) % 10;
+    if (digit === previous) return;
+    const difference = digit - previous;
+    target.current += difference * direction < 0 ? difference + direction * 10 : difference;
+    position.set(target.current);
+  }, [digit, direction, position]);
   return (
-    <div className="story-chapter">
-      <p className="scene-overline">{en ? 'My next chapter' : '나의 다음 이야기'}</p>
-      {repo && (
-        <motion.div className="next-project" {...reveal(reduce)}>
-          <p>{en ? 'The repository you contributed to most' : '올해 가장 많이 기여한 저장소'}</p>
-          <strong>{repo.owner && <small>{repo.owner}/</small>}<wbr />{repo.name}</strong>
+    <span className="digit-window">
+      <motion.span className="digit-track" style={{y}}>
+        {Array.from({length: 11}, (_, i) => <span key={i}>{i % 10}</span>)}
+      </motion.span>
+    </span>
+  );
+}
+
+function GoalCounter({value, direction, reduce}: {value: string; direction: number; reduce: boolean | null}) {
+  if (reduce) {
+    return (
+      <AnimatePresence initial={false}>
+        <motion.span key={value} initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}}
+          transition={{duration: .15}} className="goal-static">{value}</motion.span>
+      </AnimatePresence>
+    );
+  }
+  let place = value.replace(/\D/g, '').length;
+  return (
+    <span className="number-digits">
+      <span className="visually-hidden">{value}</span>
+      <span aria-hidden="true" className="number-visual">
+        {[...value].map(character => /\d/.test(character)
+          ? <GoalDigit key={--place} digit={Number(character)} direction={direction}/>
+          : <span key={character}>{character}</span>)}
+      </span>
+    </span>
+  );
+}
+
+export function NextChapter({recap, en, reduce}: ChapterProps & {recap: Recap}) {
+  const forecast = nextYearForecast(recap.daily, recap.year);
+  const [{goal, direction}, setGoal] = useState({goal: '', direction: 1});
+  const rates = goal ? goalRates(Number(goal), forecast) : null;
+  const locale = en ? 'en-US' : 'ko-KR';
+  const format = new Intl.NumberFormat(locale);
+  const percent = new Intl.NumberFormat(locale, {
+    style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero',
+  });
+  const counter = (value: string) => <GoalCounter value={value} direction={direction} reduce={reduce}/>;
+  const average = (value: number | null | undefined) => value == null ? '—' :
+    <>{counter(value.toFixed(1))}{!en && <small>회</small>}</>;
+
+  return (
+    <div className="story-chapter next-chapter">
+      <p className="scene-overline">{recap.year + 1} · {en ? 'YOUR NEXT CHAPTER' : '나의 다음 이야기'}</p>
+      <div className="forecast-layout">
+        <motion.div className="forecast-summary" {...reveal(reduce)}>
+          <p>{en ? 'If you keep up your recent pace' : '최근 활동 속도를 유지한다면'}</p>
+          <h2>{format.format(forecast.projected)}</h2>
+          <p>{en ? 'Estimated annual contributions' : '예상 연간 기여 수'}</p>
+          <p className="forecast-trend">
+            {forecast.trend === null
+              ? (en ? 'Not enough data for a trend' : '추세를 비교할 기록이 부족해요.')
+              : <>{en ? 'Latest vs. first 90 days' : '첫 90일 대비 최근 90일'} <b>{percent.format(forecast.trend)}</b></>}
+          </p>
         </motion.div>
-      )}
-      <motion.h2 {...reveal(reduce, .12)}>
+        <motion.div className="forecast-goal" {...reveal(reduce, .1)}>
+          <label htmlFor="year-goal">{en ? 'How many contributions do you want to make next year?' : '내년에는 몇 번 기여하고 싶나요?'}</label>
+          <div className="forecast-input">
+            <input id="year-goal" type="text" inputMode="numeric" autoComplete="off"
+              value={goal} placeholder={en ? 'e.g. 8,000' : '예: 8,000'}
+              onPointerDownCapture={event => event.stopPropagation()}
+              onChange={event => {
+                const digits = event.target.value.replaceAll(',', '');
+                if (/^\d{0,9}$/.test(digits)) {
+                  setGoal({goal: digits, direction: Number(digits) < Number(goal) ? -1 : 1});
+                }
+              }}
+            />
+            <span aria-hidden="true">{en ? 'contributions' : '회'}</span>
+          </div>
+          <dl aria-live="polite">
+            <div>
+              <dt>{en ? 'Daily average' : '필요한 하루 평균'}</dt>
+              <dd>{average(rates?.daily)}</dd>
+            </div>
+            <div>
+              <dt>{en ? 'Weekly average' : '필요한 주 평균'}</dt>
+              <dd>{average(rates?.weekly)}</dd>
+            </div>
+            <div>
+              <dt>{en ? 'Per active day' : '활동일당 기여'}</dt>
+              <dd>{average(rates?.perActiveDay)}</dd>
+            </div>
+            <div>
+              <dt>{en ? 'Change from current pace' : '현재 속도 대비 변화'}</dt>
+              <dd>{rates?.change == null ? '—' : counter(percent.format(rates.change))}</dd>
+            </div>
+          </dl>
+        </motion.div>
+      </div>
+      <p className="forecast-note">
         {en
-          ? (repo ? <>What would you add to<br />this project next year?</> : <>What would you like<br />to build next year?</>)
-          : (repo ? <>내년에는 이 프로젝트에<br />무엇을 더하고 싶나요?</> : <>내년에는 무엇을<br />만들고 싶나요?</>)}
-      </motion.h2>
+          ? `Recent pace blends the last 30 days (60%) and 90 days (40%). The forecast accounts for the trend. Estimated active days: ${forecast.expectedActiveDays} of ${forecast.days}.`
+          : `최근 30일(60%)과 90일(40%)의 하루 평균에 활동 추세를 반영했어요. 예상 활동일은 ${forecast.days}일 중 ${forecast.expectedActiveDays}일이에요.`}
+      </p>
     </div>
   );
 }

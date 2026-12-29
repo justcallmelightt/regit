@@ -1,7 +1,37 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {normalize,GitHubDataError} from '../lib/recap-analysis.ts';
-import {activityComparison} from '../lib/story-moments.ts';
+import {activityComparison, nextYearForecast, goalRates} from '../lib/story-moments.ts';
+
+test('blends the two recent windows and adjusts the forecast for the longer trend',()=>{
+  const daily = [...Array(90).fill(2), ...Array(60).fill(2), ...Array(30).fill(5)];
+  const forecast = nextYearForecast(daily, 2026);
+  assert.equal(forecast.pace, 4.2);
+  assert.equal(forecast.trend, .5);
+  assert.equal(forecast.projected, 1686);
+  assert.equal(nextYearForecast(Array(365).fill(1), 2027).projected, 366);
+});
+
+test('uses actual observed days and estimates the workload on active days',()=>{
+  const forecast = nextYearForecast([0, 4, 0, 4], 2026);
+  assert.equal(forecast.projected, 730);
+  assert.equal(forecast.trend, null);
+  assert.equal(forecast.expectedActiveDays, 183);
+  assert.deepEqual(goalRates(1095, forecast), {
+    daily: 3, weekly: 21, perActiveDay: 1095 / 183, change: .5,
+  });
+  assert.equal(goalRates(0, forecast).change, -1);
+});
+
+test('avoids dividing by zero for missing data or a recent pause',()=>{
+  for (const daily of [[], Array(365).fill(0), [10, ...Array(90).fill(0)]]) {
+    const forecast = nextYearForecast(daily, 2026);
+    assert.equal(forecast.projected, 0);
+    assert.deepEqual(goalRates(365, forecast), {
+      daily: 1, weekly: 7, perActiveDay: null, change: null,
+    });
+  }
+});
 
 test('compares active months across leap day and a partial month, including idle days',()=>{
   const daily=Array(65).fill(0);

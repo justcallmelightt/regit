@@ -33,9 +33,9 @@
 
 
 /* The two color chapters mark a return and the tools behind the work. */
-.scene-comeback,.scene-stack{background:#2448e8;color:#fff}
+.scene-comeback{background:#2448e8;color:#fff}
 .scene-comeback .scene-inner,.scene-stack .scene-inner{width:min(100% - 64px,1120px)}
-.scene-comeback .scene-overline,.scene-stack .scene-overline{color:#d5ddff}
+.scene-comeback .scene-overline{color:#d5ddff}
 .comeback-heading{max-width:1080px;font-size:clamp(64px,9vw,148px)!important;font-weight:650!important;line-height:.96!important;letter-spacing:-.065em!important;margin:26px 0 50px!important}
 .comeback-heading>span{display:block;line-height:inherit;margin-bottom:12px}
 .comeback-heading .number-digits{font-size:1.65em;font-weight:600;line-height:.7}
@@ -53,12 +53,12 @@
 .stack-item span{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#d5ddff}
 .stack-item strong{font-size:clamp(23px,2.65vw,40px);font-weight:600;letter-spacing:-.045em;line-height:1.05}
 .stack-item small{font-size:11px;color:#d5ddff;white-space:nowrap}
-.scene-stack .data-footnote{margin-top:26px;max-width:900px;color:#d5ddff;line-height:1.55}
-.story[data-scene="comeback"],.story[data-scene="stack"]{background:#2448e8}
-.story[data-scene="comeback"] .story-header,.story[data-scene="comeback"] .story-controls,.story[data-scene="stack"] .story-header,.story[data-scene="stack"] .story-controls{color:#fff}
-.story[data-scene="comeback"] .story-progress button span,.story[data-scene="stack"] .story-progress button span{background:#ffffff66}
-.story[data-scene="comeback"] .story-progress button .filled,.story[data-scene="stack"] .story-progress button .filled{background:#fff}
-.story[data-scene="comeback"] .drag-hint,.story[data-scene="stack"] .drag-hint{color:#d5ddff}
+.scene-stack .data-footnote{line-height:1.55}
+.story[data-scene="comeback"]{background:#2448e8}
+.story[data-scene="comeback"] .story-header,.story[data-scene="comeback"] .story-controls{color:#fff}
+.story[data-scene="comeback"] .story-progress button span{background:#ffffff66}
+.story[data-scene="comeback"] .story-progress button .filled{background:#fff}
+.story[data-scene="comeback"] .drag-hint{color:#d5ddff}
 @media(max-width:700px){.scene-comeback .scene-inner,.scene-stack .scene-inner{width:calc(100% - 44px)}.scene-stack .scene-inner{display:block}.stack-heading{font-size:clamp(52px,11vw,82px)!important;margin:14px 0 24px!important}.stack-list{max-height:38vh}.stack-item{grid-template-columns:26px 1fr auto;gap:8px;padding:9px 0}.stack-item strong{font-size:clamp(21px,5vw,30px)}.stack-item small{font-size:10px}.comeback-heading{font-size:clamp(56px,12vw,88px)!important;margin:22px 0 44px!important}.comeback-timeline{gap:4px}.comeback-date{font-size:12px}.scene-stack .data-footnote{font-size:10px}}
 .story[data-scene="streak"] .story-progress button span{background:#c6c6c6}
 .story[data-scene="streak"] .story-progress button .filled{background:var(--ink)}
@@ -167,10 +167,10 @@
 .scene-final .final-list-code .final-code{margin:0;color:#aaa}
 
 /* Tech chapter: moving color strips from Lightframe's own technology section. */
-.scene-stack,.story[data-scene="stack"]{background:#ffdc58;color:#000}
+.scene-stack,.story[data-scene="stack"]{background:#ebebeb;color:#000}
 .scene-stack .scene-inner{display:block;width:100%;max-width:none}
 .scene-stack .scene-overline,.scene-stack .stack-heading,.scene-stack .data-footnote,.tech-flow-detail{margin-left:max(28px,calc((100% - 1120px)/2));margin-right:max(28px,calc((100% - 1120px)/2))}
-.scene-stack .scene-overline{color:#383014;margin-bottom:12px}
+.scene-stack .scene-overline{color:#656565;margin-bottom:12px}
 .scene-stack .stack-heading{font-size:clamp(42px,5.6vw,90px)!important;font-weight:650!important;line-height:1!important;letter-spacing:-.055em!important;margin-top:0!important;margin-bottom:32px!important}
 .scene-stack .stack-heading{margin-left:max(28px,calc((100% - 1120px)/2))!important;margin-right:max(28px,calc((100% - 1120px)/2))!important;width:auto}
 .scene-stack .stack-heading em{color:#000!important;font-weight:400!important}
@@ -184,13 +184,14 @@
 .tech-flow:hover .tech-flow-track,.tech-flow:focus-within .tech-flow-track{animation-play-state:paused}
 .tech-flow-tile:hover,.tech-flow-tile:focus-visible{filter:brightness(1.14);z-index:2}
 .tech-flow-tile:active{transform:scale(.975);filter:brightness(.85)}
-.tech-flow-tile[aria-pressed=true]{outline:3px solid #000;outline-offset:-5px}
+.tech-flow-tile[data-selected=true]{outline:3px solid var(--tech-ink);outline-offset:-5px}
+.tech-flow-detail[data-selected=true]{color:#2448e8}
 .tech-flow-detail{min-height:20px;margin-top:18px;font-size:13px;font-weight:650;letter-spacing:-.01em}
-.scene-stack .data-footnote{font-size:10px;color:#57491d;margin-top:18px;max-width:800px}
+.scene-stack .data-footnote{font-size:10px;color:#656565;margin-top:18px;max-width:800px}
 .story[data-scene="stack"] .story-header,.story[data-scene="stack"] .story-controls{color:#000}
 .story[data-scene="stack"] .story-progress button span{background:#0004}
 .story[data-scene="stack"] .story-progress button .filled{background:#000}
-.story[data-scene="stack"] .drag-hint{color:#463c20}
+.story[data-scene="stack"] .drag-hint{color:#656565}
 @keyframes tech-flow-move{to{transform:translate3d(calc((-100% - 8px)/var(--tech-copies,2)),0,0)}}
 
 /* The graph receives GitHub's daily colors; activity crosses the year by week. */
@@ -562,7 +563,7 @@
 .story[data-scene="next"], .scene-next { background:#141414; color:#fff; }
 .story[data-scene="next"] .story-progress button span { background:#ffffff40; }
 .story[data-scene="next"] .story-progress button .filled { background:#fff; }
-.story[data-scene="next"] .drag-hint, .scene-next .scene-overline, .next-project p { color:#bdbdbd; }
+.story[data-scene="next"] .drag-hint, .scene-next .scene-overline { color:#bdbdbd; }
 .story-chapter { text-align:left; word-break:keep-all; }
 .scene .story-chapter h2 {
   font-size:clamp(32px,min(6vw,9svh),88px);
@@ -578,7 +579,7 @@
 }
 .change-months section { border-top:2px solid currentColor; padding-top:18px; }
 .change-months section:last-child { border-color:var(--year-color); }
-.change-months p, .change-months dt, .next-project p {
+.change-months p, .change-months dt {
   margin:0;
   font-size:clamp(13px,1.4vw,19px);
   line-height:1.4;
@@ -601,23 +602,98 @@
   font-variant-numeric:tabular-nums;
 }
 .change-months dd small { font-size:.42em; font-weight:500; margin-left:.08em; }
-.next-project { margin:0 0 clamp(28px,6svh,64px); }
-.next-project strong {
-  display:block;
-  margin-top:8px;
-  overflow-wrap:anywhere;
-  font-size:clamp(32px,min(7vw,10svh),100px);
-  font-weight:650;
-  line-height:1.05;
-  letter-spacing:-.05em;
+.next-chapter { font-variant-numeric:tabular-nums; }
+.forecast-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(28px,6vw,88px);
+  align-items:center;
 }
-.next-project small { font-size:.54em; color:#bdbdbd; font-weight:500; letter-spacing:-.02em; }
+.forecast-summary p, .forecast-goal label {
+  margin:0;
+  font-size:clamp(15px,1.6vw,22px);
+  letter-spacing:-.02em;
+  line-height:1.4;
+}
+.scene .forecast-summary h2 {
+  font-size:clamp(54px,min(10vw,17svh),150px);
+  font-weight:650!important;
+  letter-spacing:-.065em;
+  margin:8px 0;
+}
+.forecast-summary .forecast-trend, .forecast-note, .forecast-goal dt {
+  color:#bdbdbd;
+  font-size:clamp(13px,1.15vw,16px);
+  line-height:1.45;
+}
+.forecast-summary .forecast-trend { margin-top:clamp(14px,4svh,44px); }
+.forecast-trend b { color:#fff; margin-left:.4em; }
+.forecast-input {
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  margin:12px 0 clamp(16px,4svh,40px);
+  padding:8px 16px;
+  border:1px solid #777;
+  background:#ffffff0d;
+}
+.forecast-input:focus-within { border-color:#fff; background:#ffffff16; }
+.forecast-input span { color:#d6d6d6; font-size:clamp(14px,1.5vw,20px); }
+.forecast-goal input {
+  flex:1;
+  min-width:0;
+  padding:0;
+  font:inherit;
+  font-size:clamp(24px,3.6vw,50px);
+  font-weight:550;
+  letter-spacing:-.04em;
+  background:transparent;
+  color:inherit;
+  border:0;
+  border-radius:0;
+  touch-action:manipulation;
+  user-select:text;
+}
+.forecast-goal input::placeholder { color:#aaa; }
+.forecast-goal input:focus { outline:none; }
+.forecast-goal input:active { background:#ffffff0a; }
+.forecast-goal dl {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(12px,3svh,32px) 16px;
+  margin:0;
+}
+.forecast-goal dd {
+  margin:4px 0 0;
+  font-size:clamp(24px,3.4vw,48px);
+  font-weight:580;
+  letter-spacing:-.04em;
+  line-height:1.1;
+  overflow-wrap:anywhere;
+}
+.forecast-goal dd { display:flex; align-items:baseline; white-space:nowrap; }
+.forecast-goal .digit-window { width:1ch; overflow:hidden; clip-path:none; }
+.forecast-goal .goal-static { grid-area:1/1; }
+.forecast-goal small { font-size:.55em; margin-left:.08em; }
+@media(prefers-reduced-motion:reduce) {
+  .forecast-goal dd { display:inline-grid; grid-template-columns:auto auto; }
+}
+.forecast-note { margin:clamp(14px,5svh,50px) 0 0; }
+@media(max-width:700px) {
+  .forecast-layout { grid-template-columns:1fr; gap:18px; }
+  .scene .forecast-summary h2 { font-size:clamp(44px,14vw,72px); margin:2px 0; }
+  .forecast-summary .forecast-trend { margin-top:8px; }
+  .forecast-input { margin:8px 0 14px; padding:8px 12px; }
+  .next-chapter .scene-overline { margin-bottom:12px; }
+  .forecast-note { margin-top:16px; font-size:12px; }
+}
+.scene-next { overflow-y:auto; }
+.scene-next .scene-inner { padding-block:12px; }
 @media(max-width:700px) {
   .scene .story-chapter h2 { font-size:clamp(26px,7.5vw,46px); }
   .change-months dl { flex-direction:column; }
   .change-months h3 small { display:block; margin:4px 0 0; }
   .change-months dd { font-size:clamp(30px,10vw,48px); }
-  .next-project strong { font-size:clamp(26px,8vw,48px); }
 }
 
 /* Laptops with display scaling leave little height, so the tall scenes scale with it. */
