@@ -27,15 +27,16 @@ function recorderPulse(index: number, time: number) {
   return progress > 0 && progress < 1 ? Math.sin(progress * Math.PI) ** 1.4 : 0;
 }
 
-export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], daily: number[], time?: number, light?: { x: number; y: number; strength: number; startedAt: number }) {
+export function drawMotif(ctx: CanvasRenderingContext2D, id: Identity['id'], daily: number[], time?: number, light?: { x: number; y: number; strength: number; startedAt: number }, miniature = false) {
   const wave = (offset: number, speed: number) => time === undefined ? 0 : Math.sin(time * speed + offset);
-  const [, ink, accent] = palettes[id];
+  const ink = miniature ? 'white' : palettes[id][1];
+  const accent = miniature ? 'white' : palettes[id][2];
   ctx.clearRect(0, 0, 720, 540);
   ctx.save();
   ctx.translate(360, 270);
   ctx.strokeStyle = accent;
   ctx.fillStyle = ink;
-  ctx.lineWidth = 3;
+  ctx.lineWidth = miniature ? 14 : 3;
   if (id === 'steady') {
     for (let index = 0; index < 22; index++) {
       const column = (index * 7 + 2) % 22;

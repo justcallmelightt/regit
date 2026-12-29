@@ -245,6 +245,25 @@
 .scene-final .scene-overline{margin-bottom:12px}
 .scene-final h2{font-size:clamp(48px,5.2vw,78px)!important;line-height:.96!important}
 .scene-final .final-list-code{margin:18px 0 9px}
+.final-identities {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 18px;
+  padding:0;
+  margin:clamp(10px,2svh,22px) 0 0;
+  list-style:none;
+  font-size:clamp(14px,1.45vw,20px);
+  letter-spacing:-.025em;
+  font-weight:550;
+  line-height:1.35;
+}
+.final-identities li { display:flex; align-items:center; gap:.3em; }
+.final-identities canvas { display:block; width:2.2em; height:1.65em; }
+.scene-final { overflow-y:auto; }
+@media(max-width:700px), (max-height:760px) {
+  .final-identities { gap:4px 12px; margin-top:10px; font-size:13px; }
+  .scene-final .final-list-code { margin-top:10px; }
+}
 .scene-final .final-list-code .final-code{font-size:13px;line-height:1.22}
 .scene-final .final-list-code .final-stats{margin:3px 0 3px 2ch}
 .scene-final .final-stats strong{font-size:clamp(40px,4vw,57px)}

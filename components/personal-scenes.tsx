@@ -65,6 +65,15 @@ export function MiracleIntro({ en }: { en: boolean }) {
   </div>;
 }
 
+export function IdentityMotif({id, daily}: {id: Identity['id']; daily: number[]}) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const ctx = canvas.current?.getContext('2d');
+    if (ctx) drawMotif(ctx, id, daily, undefined, undefined, true);
+  }, [id, daily]);
+  return <canvas ref={canvas} width={720} height={540} aria-hidden="true"/>;
+}
+
 export function IdentityScene({ identity, daily, en, reduce, additional, onSave }: SceneProps & { identity: Identity; daily: number[]; additional?: boolean; onSave: () => void }) {
   const rarity = identityRarityLabel(identity.id, en);
   const canvas = useRef<HTMLCanvasElement>(null);
