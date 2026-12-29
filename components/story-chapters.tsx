@@ -1,5 +1,5 @@
-import {useLayoutEffect, useRef, useState} from 'react';
-import {AnimatePresence, motion, useSpring, useTransform} from 'motion/react';
+import {useState} from 'react';
+import {motion} from 'motion/react';
 import type {Recap} from '@/lib/demo';
 import {nextYearForecast, goalRates, type activityComparison} from '@/lib/story-moments';
 
@@ -46,61 +46,17 @@ export function ChangeScene({comparison, en, reduce}: ChapterProps & {
   );
 }
 
-function GoalDigit({digit, direction}: {digit: number; direction: number}) {
-  const target = useRef(0);
-  const position = useSpring(0, {stiffness: 440, damping: 42, restDelta: .001});
-  // The repeated zero lets a carry roll forward from 9 without crossing the other digits.
-  const y = useTransform(position, value => `${-((value % 10 + 10) % 10) * 1.12}em`);
-  useLayoutEffect(() => {
-    const previous = (target.current % 10 + 10) % 10;
-    if (digit === previous) return;
-    const difference = digit - previous;
-    target.current += difference * direction < 0 ? difference + direction * 10 : difference;
-    position.set(target.current);
-  }, [digit, direction, position]);
-  return (
-    <span className="digit-window">
-      <motion.span className="digit-track" style={{y}}>
-        {Array.from({length: 11}, (_, i) => <span key={i}>{i % 10}</span>)}
-      </motion.span>
-    </span>
-  );
-}
-
-function GoalCounter({value, direction, reduce}: {value: string; direction: number; reduce: boolean | null}) {
-  if (reduce) {
-    return (
-      <AnimatePresence initial={false}>
-        <motion.span key={value} initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}}
-          transition={{duration: .15}} className="goal-static">{value}</motion.span>
-      </AnimatePresence>
-    );
-  }
-  let place = value.replace(/\D/g, '').length;
-  return (
-    <span className="number-digits">
-      <span className="visually-hidden">{value}</span>
-      <span aria-hidden="true" className="number-visual">
-        {[...value].map(character => /\d/.test(character)
-          ? <GoalDigit key={--place} digit={Number(character)} direction={direction}/>
-          : <span key={character}>{character}</span>)}
-      </span>
-    </span>
-  );
-}
-
 export function NextChapter({recap, en, reduce}: ChapterProps & {recap: Recap}) {
   const forecast = nextYearForecast(recap.daily, recap.year);
-  const [{goal, direction}, setGoal] = useState({goal: '', direction: 1});
+  const [goal, setGoal] = useState('');
   const rates = goal ? goalRates(Number(goal), forecast) : null;
   const locale = en ? 'en-US' : 'ko-KR';
   const format = new Intl.NumberFormat(locale);
   const percent = new Intl.NumberFormat(locale, {
     style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero',
   });
-  const counter = (value: string) => <GoalCounter value={value} direction={direction} reduce={reduce}/>;
   const average = (value: number | null | undefined) => value == null ? '—' :
-    <>{counter(value.toFixed(1))}{!en && <small>회</small>}</>;
+    <>{value.toFixed(1)}{!en && <small>회</small>}</>;
 
   return (
     <div className="story-chapter next-chapter">
@@ -124,9 +80,7 @@ export function NextChapter({recap, en, reduce}: ChapterProps & {recap: Recap}) 
               onPointerDownCapture={event => event.stopPropagation()}
               onChange={event => {
                 const digits = event.target.value.replaceAll(',', '');
-                if (/^\d{0,9}$/.test(digits)) {
-                  setGoal({goal: digits, direction: Number(digits) < Number(goal) ? -1 : 1});
-                }
+                if (/^\d{0,9}$/.test(digits)) setGoal(digits);
               }}
             />
             <span aria-hidden="true">{en ? 'contributions' : '회'}</span>
@@ -146,7 +100,7 @@ export function NextChapter({recap, en, reduce}: ChapterProps & {recap: Recap}) 
             </div>
             <div>
               <dt>{en ? 'Change from current pace' : '현재 속도 대비 변화'}</dt>
-              <dd>{rates?.change == null ? '—' : counter(percent.format(rates.change))}</dd>
+              <dd>{rates?.change == null ? '—' : percent.format(rates.change)}</dd>
             </div>
           </dl>
         </motion.div>

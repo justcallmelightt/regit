@@ -671,13 +671,7 @@
   line-height:1.1;
   overflow-wrap:anywhere;
 }
-.forecast-goal dd { display:flex; align-items:baseline; white-space:nowrap; }
-.forecast-goal .digit-window { width:1ch; overflow:hidden; clip-path:none; }
-.forecast-goal .goal-static { grid-area:1/1; }
 .forecast-goal small { font-size:.55em; margin-left:.08em; }
-@media(prefers-reduced-motion:reduce) {
-  .forecast-goal dd { display:inline-grid; grid-template-columns:auto auto; }
-}
 .forecast-note { margin:clamp(14px,5svh,50px) 0 0; }
 @media(max-width:700px) {
   .forecast-layout { grid-template-columns:1fr; gap:18px; }
