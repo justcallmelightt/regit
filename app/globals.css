@@ -628,35 +628,54 @@
 }
 .forecast-summary .forecast-trend { margin-top:clamp(14px,4svh,44px); }
 .forecast-trend b { color:#fff; margin-left:.4em; }
-.forecast-input {
+.forecast-goal .forecast-input {
   display:flex;
   align-items:baseline;
-  gap:12px;
-  margin:12px 0 clamp(16px,4svh,40px);
-  padding:8px 16px;
-  border:1px solid #777;
-  background:#ffffff0d;
+  position:relative;
+  gap:.12em;
+  margin:8px 0 clamp(16px,4svh,40px);
+  font-size:clamp(30px,min(5.4vw,9svh),80px);
+  font-weight:650;
+  line-height:1.12;
+  letter-spacing:-.055em;
+  cursor:text;
 }
-.forecast-input:focus-within { border-color:#fff; background:#ffffff16; }
-.forecast-input span { color:#d6d6d6; font-size:clamp(14px,1.5vw,20px); }
+.forecast-input[data-empty=true]:not(:focus-within)::before {
+  content:"";
+  position:absolute;
+  top:12%;
+  left:0;
+  height:76%;
+  width:max(2px,.035em);
+  background:currentColor;
+  pointer-events:none;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .forecast-input[data-empty=true]:not(:focus-within)::before {
+    animation:goal-caret 1s steps(1) infinite;
+  }
+  @keyframes goal-caret { 50% { opacity:0; } }
+}
+.forecast-input span { color:#d6d6d6; font-size:.43em; font-weight:500; letter-spacing:-.02em; }
 .forecast-goal input {
-  flex:1;
-  min-width:0;
+  field-sizing:content;
+  min-width:.2em;
+  max-width:100%;
+  flex:none;
   padding:0;
   font:inherit;
-  font-size:clamp(24px,3.6vw,50px);
-  font-weight:550;
-  letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:inherit;
   background:transparent;
   color:inherit;
+  caret-color:currentColor;
   border:0;
   border-radius:0;
   touch-action:manipulation;
   user-select:text;
 }
-.forecast-goal input::placeholder { color:#aaa; }
 .forecast-goal input:focus { outline:none; }
-.forecast-goal input:active { background:#ffffff0a; }
+.forecast-input:active { opacity:.8; }
 .forecast-goal dl {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -683,7 +702,7 @@
   .forecast-layout { grid-template-columns:1fr; gap:18px; }
   .scene .forecast-summary h2 { font-size:clamp(44px,14vw,72px); margin:2px 0; }
   .forecast-summary .forecast-trend { margin-top:8px; }
-  .forecast-input { margin:8px 0 14px; padding:8px 12px; }
+  .forecast-goal .forecast-input { margin:6px 0 14px; font-size:clamp(32px,11vw,58px); }
   .next-chapter .scene-overline { margin-bottom:12px; }
   .forecast-note { margin-top:16px; font-size:12px; }
 }

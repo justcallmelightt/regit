@@ -117,11 +117,13 @@ export function NextChapter({recap, en, reduce}: ChapterProps & {recap: Recap}) 
           </p>
         </motion.div>
         <motion.div className="forecast-goal" {...reveal(reduce, .1)}>
-          <label htmlFor="year-goal">{en ? 'How many contributions do you want to make next year?' : '내년에는 몇 번 기여하고 싶나요?'}</label>
-          <div className="forecast-input">
+          <label htmlFor="year-goal">
+            {en ? 'How many contributions do you want to make next year?' : '내년에는 몇 번 기여하고 싶나요?'}
+          </label>
+          <label className="forecast-input" htmlFor="year-goal" data-empty={!goal}
+            onPointerDownCapture={event => event.stopPropagation()}>
             <input id="year-goal" type="text" inputMode="numeric" autoComplete="off"
-              value={goal} placeholder={en ? 'e.g. 8,000' : '예: 8,000'}
-              onPointerDownCapture={event => event.stopPropagation()}
+              value={goal} size={Math.max(1, goal.length)}
               onChange={event => {
                 const digits = event.target.value.replaceAll(',', '');
                 if (/^\d{0,9}$/.test(digits)) {
@@ -129,8 +131,8 @@ export function NextChapter({recap, en, reduce}: ChapterProps & {recap: Recap}) 
                 }
               }}
             />
-            <span aria-hidden="true">{en ? 'contributions' : '회'}</span>
-          </div>
+            {goal && <span aria-hidden="true">{en ? 'contributions' : '회'}</span>}
+          </label>
           <dl aria-live="polite">
             <div>
               <dt>{en ? 'Daily average' : '필요한 하루 평균'}</dt>
