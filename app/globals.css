@@ -690,13 +690,6 @@
   overflow:visible;
   clip-path:inset(0 -.08em);
 }
-.goal-rolling + input {
-  position:relative;
-  width:100%;
-  color:transparent;
-  caret-color:#fff;
-}
-.goal-rolling + input::selection { color:#fff; background:#2448e8; }
 .forecast-goal input {
   field-sizing:content;
   min-width:.2em;
@@ -714,6 +707,14 @@
   touch-action:manipulation;
   user-select:text;
 }
+.forecast-goal .goal-rolling + input {
+  position:relative;
+  width:100%;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  caret-color:#fff;
+}
+.forecast-goal .goal-rolling + input::selection { background:#2448e880; }
 .forecast-goal input:focus { outline:none; }
 .forecast-input:active { opacity:.8; }
 .forecast-goal dl {
