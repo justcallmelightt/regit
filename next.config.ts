@@ -10,6 +10,9 @@ const securityHeaders=[
 ];
 
 const nextConfig:NextConfig={
+  // Keep `next dev` from generating AGENTS.md in the repository.
+  agentRules:false,
+  experimental:{agentUpgrade:false},
   async headers(){return [
     {source:'/(.*)',headers:securityHeaders},
     // The folder name carries the font version, so its files never change.
