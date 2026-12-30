@@ -40,6 +40,8 @@
 .comeback-heading>span{display:block;line-height:inherit;margin-bottom:12px}
 .comeback-heading .number-digits{font-size:1.65em;font-weight:600;line-height:.7}
 .comeback-heading small{font-size:inherit;vertical-align:baseline;letter-spacing:inherit}
+.comeback-heading small:lang(ko){margin-inline-start:.09em}
+.scene-streak .streak-num{font-weight:620}
 .comeback-heading em,.stack-heading em{color:#fff!important;font-weight:400!important}
 .comeback-timeline{display:flex;gap:clamp(5px,1vw,12px);align-items:center;max-width:940px}
 .comeback-timeline span{flex:1;max-width:32px;aspect-ratio:1;border:1px solid #fff;border-radius:2px}
