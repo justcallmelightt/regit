@@ -46,9 +46,9 @@ export function ChangeScene({comparison, en, reduce}: ChapterProps & {
   );
 }
 
-function GoalDigit({digit, direction}: {digit: number; direction: number}) {
-  const target = useRef(0);
-  const position = useSpring(0, {stiffness: 440, damping: 42, restDelta: .001});
+function GoalDigit({digit, direction, start = 0}: {digit: number; direction: number; start?: number}) {
+  const target = useRef(start);
+  const position = useSpring(start, {stiffness: 440, damping: 42, restDelta: .001});
   // The repeated zero lets a carry roll forward from 9 without crossing the other digits.
   const y = useTransform(position, value => `${-((value % 10 + 10) % 10) * 1.12}em`);
   useLayoutEffect(() => {
@@ -123,16 +123,25 @@ export function NextChapter({recap, en, reduce}: ChapterProps & {recap: Recap}) 
           </label>
           <label className="forecast-input" htmlFor="year-goal" data-empty={!goal}
             onPointerDownCapture={event => event.stopPropagation()}>
-            <input id="year-goal" type="text" inputMode="numeric" autoComplete="off"
-              value={goal} size={Math.max(1, goal.length)}
-              onChange={event => {
-                const digits = event.target.value.replaceAll(',', '');
-                if (/^\d{0,9}$/.test(digits)) {
-                  setGoal({goal: digits, direction: Number(digits) < Number(goal) ? -1 : 1});
-                }
-              }}
-            />
-            {goal && <span aria-hidden="true">{en ? 'contributions' : '회'}</span>}
+            <span className="goal-entry">
+              {goal && !reduce && (
+                <span className="goal-rolling" aria-hidden="true">
+                  {[...goal].map((digit, index) => (
+                    <GoalDigit key={index} digit={Number(digit)} direction={direction} start={Number(digit) - 1}/>
+                  ))}
+                </span>
+              )}
+              <input id="year-goal" type="text" inputMode="numeric" autoComplete="off"
+                value={goal} size={Math.max(1, goal.length)}
+                onChange={event => {
+                  const digits = event.target.value.replaceAll(',', '');
+                  if (/^\d{0,9}$/.test(digits)) {
+                    setGoal({goal: digits, direction: Number(digits) < Number(goal) ? -1 : 1});
+                  }
+                }}
+              />
+            </span>
+            {goal && <span className="goal-unit" aria-hidden="true">{en ? 'contributions' : '회'}</span>}
           </label>
           <dl aria-live="polite">
             <div>

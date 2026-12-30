@@ -649,6 +649,7 @@
 }
 .forecast-summary .forecast-trend { margin-top:clamp(14px,4svh,44px); }
 .forecast-trend b { color:#fff; margin-left:.4em; }
+.forecast-goal { container-type:inline-size; }
 .forecast-goal .forecast-input {
   display:flex;
   align-items:baseline;
@@ -677,7 +678,24 @@
   }
   @keyframes goal-caret { 50% { opacity:0; } }
 }
-.forecast-input span { color:#d6d6d6; font-size:.43em; font-weight:500; letter-spacing:-.02em; }
+.forecast-input .goal-unit { color:#d6d6d6; font-size:.43em; font-weight:500; letter-spacing:-.02em; }
+.forecast-goal .forecast-input:has(input[size="9"]) { font-size:min(16cqi, 9svh, 80px); }
+.forecast-goal .forecast-input:lang(en):has(input[size="8"],input[size="9"]) { font-size:min(12cqi, 9svh, 80px); }
+.goal-entry { display:inline-grid; min-width:0; }
+.goal-entry > * { grid-area:1/1; }
+.goal-rolling { display:flex; pointer-events:none; }
+.forecast-goal .goal-rolling .digit-window {
+  width:calc(1ch - .055em);
+  overflow:visible;
+  clip-path:inset(0 -.08em);
+}
+.goal-rolling + input {
+  position:relative;
+  width:100%;
+  color:transparent;
+  caret-color:#fff;
+}
+.goal-rolling + input::selection { color:#fff; background:#2448e8; }
 .forecast-goal input {
   field-sizing:content;
   min-width:.2em;
