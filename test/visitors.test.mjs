@@ -27,7 +27,7 @@ test('records only a daily identifier and reads private aggregate counts', async
     return Response.json({result:command[2] === '2' ? 1 : [[1, '2', '3']]});
   });
   assert.equal((await POST(visit(id))).status, 204);
-  assert.deepEqual(calls[0].slice(3), ['regit:visitors:unique:2027-01-01', 'regit:visitors:daily:2027-01-01', id]);
+  assert.deepEqual(calls[0].slice(3), ['rl:regit:visitors:unique:2027-01-01', 'rl:regit:visitors:daily:2027-01-01', id]);
   assert.equal((await GET(new Request(endpoint, {headers:{authorization:'Bearer wrong'}}))).status, 401);
   const response = await GET(new Request(endpoint, {headers:{authorization:'Bearer test-key'}}));
   assert.equal(response.headers.get('cache-control'), 'private, no-store');

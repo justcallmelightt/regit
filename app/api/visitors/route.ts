@@ -14,7 +14,7 @@ const record = `
 `;
 
 const dateKey = (time: number) => new Date(time).toISOString().slice(0, 10);
-const dailyKey = (day: string) => `regit:visitors:daily:${day}`;
+const dailyKey = (day: string) => `rl:regit:visitors:daily:${day}`;
 const headers = {'Cache-Control':'private, no-store'};
 
 async function redis(command: string[]) {
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
   }
   const day = dateKey(Date.now());
   try {
-    await redis(['EVAL', record, '2', `regit:visitors:unique:${day}`, dailyKey(day), id]);
+    await redis(['EVAL', record, '2', `rl:regit:visitors:unique:${day}`, dailyKey(day), id]);
     return new Response(null, {status:204});
   } catch {
     return new Response(null, {status:503});
