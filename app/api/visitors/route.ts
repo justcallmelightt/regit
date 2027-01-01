@@ -1,41 +1,12 @@
-import {timingSafeEqual} from 'node:crypto';
+import {createHmac, randomUUID, timingSafeEqual} from 'node:crypto';
+
+import {visitorStorage} from '../../../lib/visitor-storage.ts';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const record = `
-  redis.call('PFADD', KEYS[1], ARGV[1])
-  redis.call('EXPIRE', KEYS[1], 172800)
-  local views = redis.call('HINCRBY', KEYS[2], 'views', 1)
-  local visitors = redis.call('PFCOUNT', KEYS[1])
-  redis.call('HSET', KEYS[2], 'visitors', visitors)
-  if views == 1 then redis.call('EXPIRE', KEYS[2], 31536000) end
-  return 1
-`;
-
-const dateKey = (time: number) => new Date(time).toISOString().slice(0, 10);
-const dailyKey = (day: string) => `rl:regit:visitors:daily:${day}`;
 const headers = {'Cache-Control':'private, no-store'};
-
-async function redis(command: string[]) {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) throw new Error('Missing Redis configuration');
-  const res = await fetch(url, {
-    method:'POST', cache:'no-store', signal:AbortSignal.timeout(1500),
-    headers:{Authorization:`Bearer ${token}`, 'Content-Type':'application/json'},
-    body:JSON.stringify(command),
-  });
-  const data = await res.json();
-  if (!res.ok || data.error || data.result == null) {
-    const reason = /NOPERM|permission|ACL/i.test(data.error) ? 'permission' :
-      /quota|limit|exceeded/i.test(data.error) ? 'quota' :
-      /unknown command|unsupported/i.test(data.error) ? 'unsupported' : 'request';
-    console.warn('Visitor analytics Redis error', res.status, reason);
-    throw new Error('Redis unavailable');
-  }
-  return data.result;
-}
+const prefix = 'visits/';
 
 export async function POST(request: Request) {
   if (request.headers.get('origin') !== new URL(request.url).origin) {
@@ -46,9 +17,14 @@ export async function POST(request: Request) {
   if (!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(id)) {
     return new Response(null, {status:400});
   }
-  const day = dateKey(Date.now());
+  const secret = process.env.REGIT_VISITOR_REPORT_KEY;
+  if (!secret) return new Response(null, {status:503});
+  const day = new Date().toISOString().slice(0, 10);
+  const browser = createHmac('sha256', secret).update(day + ':' + id).digest('hex');
   try {
-    await redis(['EVAL', record, '2', `rl:regit:visitors:unique:${day}`, dailyKey(day), id]);
+    await visitorStorage.put(`${prefix}${day}/${browser}/${randomUUID()}`, '1', {
+      access:'private', ttlDays:365, contentType:'text/plain',
+    });
     return new Response(null, {status:204});
   } catch {
     return new Response(null, {status:503});
@@ -62,20 +38,24 @@ export async function GET(request: Request) {
   if (!secret || expected.length !== auth.length || !timingSafeEqual(expected, auth)) {
     return new Response(null, {status:401, headers});
   }
-  const now = Date.now();
-  const days = Array.from({length:365}, (_, i) => dateKey(now - i * 86400000));
   try {
-    const counts = await redis(['EVAL', `
-      local rows = {}
-      for i, key in ipairs(KEYS) do
-        local values = redis.call('HMGET', key, 'visitors', 'views')
-        if values[1] then table.insert(rows, {i, values[1], values[2]}) end
-      end
-      return rows
-    `, String(days.length), ...days.map(dailyKey)]);
-    const daily = counts.map(([index, visitors, views]: number[]) => ({
-      date:days[index - 1], visitors:Number(visitors), pageViews:Number(views),
-    }));
+    const totals = new Map<string, {browsers: Set<string>; pageViews: number}>();
+    let cursor: string | undefined;
+    do {
+      const page = await visitorStorage.list({prefix, cursor, limit:1000});
+      for (const {pathname} of page.blobs) {
+        const [, date, browser] = pathname.split('/');
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^[a-f0-9]{64}$/.test(browser)) continue;
+        const total = totals.get(date) ?? {browsers:new Set<string>(), pageViews:0};
+        total.browsers.add(browser);
+        total.pageViews++;
+        totals.set(date, total);
+      }
+      cursor = page.hasMore ? page.cursor : undefined;
+    } while (cursor);
+    const daily = [...totals].map(([date, total]) => ({
+      date, visitors:total.browsers.size, pageViews:total.pageViews,
+    })).sort((a,b) => b.date.localeCompare(a.date));
     return Response.json({timezone:'UTC', daily}, {headers});
   } catch {
     return new Response(null, {status:503, headers});
