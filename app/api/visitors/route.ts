@@ -27,7 +27,13 @@ async function redis(command: string[]) {
     body:JSON.stringify(command),
   });
   const data = await res.json();
-  if (!res.ok || data.error || data.result == null) throw new Error('Redis unavailable');
+  if (!res.ok || data.error || data.result == null) {
+    const reason = /NOPERM|permission|ACL/i.test(data.error) ? 'permission' :
+      /quota|limit|exceeded/i.test(data.error) ? 'quota' :
+      /unknown command|unsupported/i.test(data.error) ? 'unsupported' : 'request';
+    console.warn('Visitor analytics Redis error', res.status, reason);
+    throw new Error('Redis unavailable');
+  }
   return data.result;
 }
 
