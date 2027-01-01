@@ -31,6 +31,8 @@ re:git.은 별도의 사용자 계정 데이터베이스나 결산 보관함을 
 
 서비스의 과도한 사용을 제한하기 위해 Upstash Redis가 설정된 환경에서는 서버가 접속 IP로부터 생성한 HMAC 해시와 요청 횟수, 제한 구간 정보를 Redis에 전달합니다. 원본 IP를 Redis 키에 저장하지 않으며, Redis의 제한 키에는 해당 구간의 남은 시간과 1초의 여유 시간을 합친 만료 시간을 적용합니다. Redis를 이용할 수 없는 상황에서는 서버 인스턴스의 메모리 제한으로 전환합니다. 메모리 항목은 만료 후 재사용되지 않지만 즉시 삭제되지는 않을 수 있습니다.
 
+별도 방문 통계는 브라우저에 하루 단위의 무작위 식별자를 저장하고, 다음 방문 시 UTC 날짜가 바뀌면 교체합니다. 브라우저 저장소를 지우면 식별자도 삭제됩니다. 이 통계에는 사용자명이나 결산 주소를 전송하지 않습니다. Upstash Redis에서는 일별 방문 브라우저 수를 추정하고 페이지 조회 수를 집계합니다. 방문 추정용 데이터는 마지막 기록 후 48시간, 일별 합계는 최초 기록 후 365일 동안 보관합니다. 운영자만 합계를 조회할 수 있습니다.
+
 Vercel Web Analytics가 활성화된 배포에서는 페이지 방문, 유입 경로, 브라우저 및 기기 정보 등 방문 통계에 필요한 정보가 Vercel로 전달될 수 있습니다. 현재 애플리케이션에는 공유 URL의 사용자 이름을 별도로 제거하는 분석 필터가 없습니다. 실제 분석 이벤트에 어떤 URL 정보가 포함되는지와 운영 로그·분석 데이터의 보존 기간은 운영 설정을 확인해야 합니다.
 
 - [GitHub 개인정보 보호 안내](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
@@ -100,6 +102,8 @@ There is no dedicated account database or saved-recap library in the application
 When a visitor requests a real recap or opens a shared link, the username and year are sent to the re:git. server hosted on Vercel. If a cached result cannot be served, the server sends the username and date range to the GitHub GraphQL API.
 
 When Upstash Redis is configured, the server sends a keyed HMAC representation of the connecting IP address, request counters, and rate-limit window information to Redis to limit excessive traffic. Redis keys do not contain raw IP addresses and expire at the end of the relevant window plus one second. If Redis is unavailable, request limits fall back to server-instance memory. Expired memory entries may remain until cleanup.
+
+Separate visitor analytics stores a random identifier in the browser and replaces it on the next visit after the UTC date changes. Clearing site storage removes it. This counter sends neither GitHub usernames nor recap links. Upstash Redis estimates daily unique browsers and counts page views. The estimate data expires 48 hours after the last visit of the day. Daily totals expire 365 days after the first visit and are available only to the operator.
 
 Deployments with Vercel Web Analytics enabled may send visit information such as page views, referrers, device and browser information to Vercel. The application currently has no analytics filter specifically redacting usernames from shared URLs. Actual URL fields sent and retention periods for operational logs and analytics remain subject to verification.
 
