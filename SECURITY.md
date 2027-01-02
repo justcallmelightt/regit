@@ -22,8 +22,9 @@ re:git.은 별도의 사용자 계정 데이터베이스나 결산 보관함을 
 
 - 생성한 결산은 서버 측 캐시에 저장되며, GitHub API의 불필요한 재호출을 줄이기 위해 1시간 기준으로 갱신합니다. 캐시 재검증 간격은 데이터의 확정적인 삭제 시한을 의미하지 않습니다.
 - 서비스에서 특정 사용자의 캐시만 즉시 삭제하는 기능은 현재 제공하지 않습니다. 실제 캐시 및 호스팅 로그의 보존·삭제 범위는 운영 환경에 따라 달라지며 별도 확인이 필요합니다.
-- 결산 이미지와 Identity 포스터는 브라우저에서 생성되고 사용자의 기기에 다운로드됩니다. 사용자는 저장한 파일을 직접 삭제할 수 있습니다.
+- 결산 이미지와 Identity 포스터는 브라우저에서 생성되고 사용자의 기기에 다운로드됩니다. iPhone과 iPad에서는 기기의 공유 화면을 열어 저장하거나 보낼 곳을 사용자가 직접 선택합니다. 사용자는 저장한 파일을 직접 삭제할 수 있습니다.
 - 결산 공유 링크에는 GitHub 사용자 이름과 연도가 포함됩니다. 링크를 받은 사람은 해당 결산을 다시 요청할 수 있고, 공유한 링크나 이미지를 서비스에서 회수할 수는 없습니다.
+- 결산을 보는 동안에는 새로고침하거나 언어를 바꿔도 이어서 볼 수 있도록 주소창에도 같은 정보가 표시되며, 방문 기록에 남을 수 있습니다. 결산을 닫으면 주소창에서 지워집니다. Chrome에서 열기를 선택하면 입력한 사용자 이름과 연도가 포함된 주소를 Chrome으로 전달합니다.
 
 ## 외부 서비스와의 통신
 
@@ -33,7 +34,7 @@ re:git.은 별도의 사용자 계정 데이터베이스나 결산 보관함을 
 
 별도 방문 통계는 브라우저에 하루 단위의 무작위 식별자를 저장하고, 다음 방문 시 UTC 날짜가 바뀌면 교체합니다. 브라우저 저장소를 지우면 식별자도 삭제됩니다. 이 통계에는 사용자명이나 결산 주소를 전송하지 않습니다. 비공개 Vercel Blob 저장소에는 페이지 조회마다 날짜와 식별자의 일별 HMAC 해시를 포함하는 기록을 365일 동안 보관합니다. 운영자만 일별 방문 브라우저 수와 조회 수를 확인할 수 있습니다.
 
-Vercel Web Analytics가 활성화된 배포에서는 페이지 방문, 유입 경로, 브라우저 및 기기 정보 등 방문 통계에 필요한 정보가 Vercel로 전달될 수 있습니다. 현재 애플리케이션에는 공유 URL의 사용자 이름을 별도로 제거하는 분석 필터가 없습니다. 실제 분석 이벤트에 어떤 URL 정보가 포함되는지와 운영 로그·분석 데이터의 보존 기간은 운영 설정을 확인해야 합니다.
+Vercel Web Analytics가 활성화된 배포에서는 페이지 방문, 유입 경로, 브라우저 및 기기 정보 등 방문 통계에 필요한 정보가 Vercel로 전달될 수 있습니다. 분석 이벤트를 보내기 전에 주소에서 사용자 이름과 연도를 포함한 쿼리를 제거합니다. 운영 로그·분석 데이터의 보존 기간은 운영 설정을 확인해야 합니다.
 
 - [GitHub 개인정보 보호 안내](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 - [Vercel Web Analytics 개인정보 안내](https://vercel.com/docs/analytics/privacy-policy)
@@ -94,8 +95,9 @@ There is no dedicated account database or saved-recap library in the application
 
 - Processed recaps are cached server-side and revalidated at a one-hour interval to reduce repeated GitHub requests. Revalidation does not establish a guaranteed deletion deadline.
 - The application currently has no individual cache deletion control. Actual cache and hosting-log retention and deletion depend on the operating environment and require separate verification.
-- Recap images and Identity posters are generated in the browser and downloaded to the visitor's device, where the files can be deleted directly.
+- Recap images and Identity posters are generated in the browser and downloaded to the visitor's device, where the files can be deleted directly. On iPhone and iPad, the system share sheet opens so the visitor chooses where to save or send the image.
 - Shared links contain the username and selected year. Recipients can request the recap again. The service cannot recall links or images that have already been shared.
+- While a recap is open, the address bar contains the same information so a refresh or language switch can continue from the same place, and it may remain in browser history. Closing the recap removes it from the address bar. Choosing Open in Chrome passes an address containing the entered username and year to Chrome.
 
 ### External services
 
@@ -105,7 +107,7 @@ When Upstash Redis is configured, the server sends a keyed HMAC representation o
 
 Separate visitor analytics stores a random identifier in the browser and replaces it on the next visit after the UTC date changes. Clearing site storage removes it. This counter sends neither GitHub usernames nor recap links. Private Vercel Blob storage retains a record with the date and a daily HMAC of the identifier per page view for 365 days. Only the operator can retrieve daily browser and page view counts.
 
-Deployments with Vercel Web Analytics enabled may send visit information such as page views, referrers, device and browser information to Vercel. The application currently has no analytics filter specifically redacting usernames from shared URLs. Actual URL fields sent and retention periods for operational logs and analytics remain subject to verification.
+Deployments with Vercel Web Analytics enabled may send visit information such as page views, referrers, device and browser information to Vercel. The query string, including the username and year, is removed from the address before an analytics event is sent. Retention periods for operational logs and analytics remain subject to verification.
 
 - [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 - [Vercel Web Analytics privacy documentation](https://vercel.com/docs/analytics/privacy-policy)

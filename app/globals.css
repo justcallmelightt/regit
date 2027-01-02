@@ -527,14 +527,19 @@
   letter-spacing:-.02em;
 }
 
-.browser-recommendation-safari {
+.browser-advice { margin-top:12px; color:#454545; font-size:14px; font-weight:600; line-height:1.5; }
+.browser-advice p { margin:0; }
+.browser-advice :is(a,button) {
   display:inline-block;
-  margin-top:8px;
-  font-size:14px;
-  font-weight:600;
-  line-height:1.5;
-  color:#454545;
+  padding:10px 0;
+  border:0;
+  background:none;
+  color:var(--ink);
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:4px;
 }
+.browser-advice input { width:100%; padding:10px 0; border:0; border-bottom:1px solid var(--line); background:none; color:var(--ink); font-size:16px; }
 
 /* The selected year has its own color and typography, independent of Identity. */
 .hero-year {
