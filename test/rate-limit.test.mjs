@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { clientAddress, createRateLimiter } from "../lib/rate-limit.ts";
+import { recapRules } from "../lib/recap-limits.ts";
 
 // Minimal in-memory stand-in for the Upstash REST endpoint running SCRIPT.
 function fakeUpstash() {
@@ -123,6 +124,32 @@ test("uses per-instance limits when Upstash is not configured", async () => {
   assert.equal(blocked.allowed, false);
   assert.equal(blocked.source, "memory");
 });
+
+for (const [mode, modeEnv, hourly] of [["Redis", env, 100], ["memory", {}, 30]]) {
+  test(`one visitor cannot use up the recap service budget (${mode})`, async () => {
+    let at = 3_600_000;
+    const limiter = createRateLimiter({
+      namespace: "regit",
+      env: modeEnv,
+      fetch: fakeUpstash().fetch,
+      now: () => at,
+      rules: recapRules,
+    });
+    let allowed = 0;
+    let last;
+    // Stay within the per-minute limit for almost the whole hour.
+    for (let minute = 0; minute < 59; minute += 1) {
+      for (let i = 0; i < 20; i += 1) {
+        last = await limiter.check("203.0.113.9");
+        if (last.allowed) allowed += 1;
+      }
+      at += 60_000;
+    }
+    assert.equal(allowed, hourly);
+    assert.equal(last.rule, "recap-ip-hour");
+    assert.equal((await limiter.check("198.51.100.7")).allowed, true);
+  });
+}
 
 test("reads the platform client address first", () => {
   const headers = new Headers({ "x-forwarded-for": "10.0.0.1, 10.0.0.2", "x-real-ip": "198.51.100.1" });
