@@ -1,15 +1,11 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {getRecap,GitHubDataError} from '@/lib/github';
 import {clientAddress,createRateLimiter} from '@/lib/rate-limit';
+import {recapRules} from '@/lib/recap-limits';
 
 export const runtime='nodejs';
-// Per visitor and service-wide budgets shared across serverless instances (Upstash Redis).
-// The service-wide hourly cap keeps the GitHub token well under its 5,000 points/hour.
 let limiter:ReturnType<typeof createRateLimiter>|undefined;
-const recapLimiter=()=>limiter??=createRateLimiter({namespace:'regit',env:process.env,rules:[
-  {id:'recap-ip-minute',scope:'client',limit:20,windowSeconds:60},
-  {id:'recap-hour',scope:'global',limit:600,windowSeconds:3600,fallbackLimit:150}
-]});
+const recapLimiter=()=>limiter??=createRateLimiter({namespace:'regit',env:process.env,rules:recapRules});
 
 export async function GET(request:NextRequest){
   const username=(request.nextUrl.searchParams.get('user')?.trim()||'').toLowerCase();

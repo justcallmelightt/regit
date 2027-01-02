@@ -51,14 +51,16 @@ re:git.은 빠르게 동작하는 화면뿐 아니라, 예측 가능하고 안�
 
 GitHub API 토큰과 Upstash Redis 접근 토큰은 Vercel 서버 환경 변수에서만 사용하도록 구성했습니다. 공개 저장소 읽기에 필요한 최소 권한을 부여하는 것을 원칙으로 하며, 실제 운영 토큰의 권한 범위는 별도 점검합니다.
 
-API는 사용자 이름과 연도를 검증합니다. 글꼴은 서비스 자체에서 제공하여 외부 폰트 서버에 연결할 필요를 줄였습니다.
+API는 사용자 이름의 형식과 연도 범위를 검증하고, 잘못된 요청은 GitHub에 전달하지 않습니다. 글꼴은 서비스 자체에서 제공하여 외부 폰트 서버에 연결할 필요를 줄였습니다.
 
 ### 적용된 보안 기술
 
 - **2FA · 개발 및 운영 계정 보호** — 프로젝트 개발과 운영에 사용하는 모든 관리자 외부 서비스 계정에는 2단계 인증(2FA)을 적용합니다.
-- **Upstash Redis · 분산 호출 제한(Rate Limiting)** — Upstash Redis가 설정된 환경에서는 여러 서버 인스턴스에서 방문자별 및 서비스 전체의 요청량을 함께 집계합니다. 요청을 제한하면 HTTP 429 응답과 재시도 안내 시간을 반환합니다. Redis를 이용할 수 없는 경우 서버 인스턴스별 메모리 제한으로 전환하므로 전체 호출 한도의 일관성이 낮아질 수 있습니다.
+- **Upstash Redis · 분산 호출 제한(Rate Limiting)** — Upstash Redis가 설정된 환경에서는 여러 서버 인스턴스에서 방문자별 및 서비스 전체의 요청량을 함께 집계합니다. 결산 API는 방문자별 분당 20회·시간당 100회, 서비스 전체 시간당 600회로 제한하여 한 방문자가 전체 한도를 모두 사용하지 못하게 합니다. 요청을 제한하면 HTTP 429 응답과 재시도 안내 시간을 반환합니다. Redis를 이용할 수 없는 경우 서버 인스턴스별로 더 낮은 시간당 한도를 적용하는 메모리 제한으로 전환하므로 전체 호출 한도의 일관성이 낮아질 수 있습니다.
 - **CSP · 브라우저 보안 헤더** — Content Security Policy(CSP)의 `frame-ancestors`, `base-uri`, `object-src`, `form-action`과 X-Frame-Options를 적용합니다. X-Content-Type-Options, Referrer-Policy, Permissions-Policy로 MIME 유형 추측, 참조 주소 전달 및 일부 브라우저 기능을 제한합니다. 현재 CSP는 스크립트 및 스타일의 전체 출처 제한까지 적용하는 정책은 아닙니다.
-- **의존성 보안 업데이트** — Next.js와 해당 프레임워크의 PostCSS 의존성에 대해 알려진 취약점에 대응하는 수정 버전을 지정했습니다.
+- **HTTPS · 전송 구간 암호화** — 운영 사이트의 HTTP 접속은 HTTPS로 이동하며, 호스팅 플랫폼인 Vercel이 제공하는 HSTS로 브라우저가 이후에도 HTTPS로 접속하게 합니다.
+- **의존성 보안 업데이트** — Next.js와 해당 프레임워크의 PostCSS 의존성에 대해 알려진 취약점에 대응하는 수정 버전을 지정했습니다. GitHub Dependabot 알림으로 새로 알려진 의존성 취약점을 확인합니다.
+- **GitHub Secret Scanning · 비밀 키 유출 방지** — 저장소에 올라온 비밀 키를 검사하고, 지원되는 형식의 키가 포함된 push를 차단합니다.
 
 ## 보안 문제 제보
 
@@ -119,14 +121,16 @@ re:git. aims to make its behavior predictable and safe as well as responsive. We
 
 GitHub API and Upstash Redis access tokens are configured for server-side use through Vercel environment variables. Our principle is to grant the minimum permissions needed, including public-repository read access for GitHub requests. Actual production credentials require separate review.
 
-The API validates usernames and years. Fonts are served by the application itself.
+The API validates the username format and year range, and does not forward invalid requests to GitHub. Fonts are served by the application itself.
 
 #### Implemented security technologies
 
 - **2FA · Development and operational account protection** — Two-factor authentication is enabled for all administrators’ external service accounts used for development and operations.
-- **Upstash Redis · Distributed rate limiting** — When Upstash Redis is configured, request budgets per visitor and across the service are shared across server instances. Requests above the limit receive HTTP 429 with a retry time. If Redis is unavailable, per-instance memory limits apply and service-wide enforcement can be less consistent.
+- **Upstash Redis · Distributed rate limiting** — When Upstash Redis is configured, request budgets per visitor and across the service are shared across server instances. The recap API allows 20 requests per minute and 100 per hour for each visitor, and 600 per hour across the service, so one visitor cannot use up the whole budget. Requests above the limit receive HTTP 429 with a retry time. If Redis is unavailable, per-instance memory limits with lower hourly budgets apply and service-wide enforcement can be less consistent.
 - **CSP · Browser security headers** — Content Security Policy (CSP) applies `frame-ancestors`, `base-uri`, `object-src`, and `form-action`, alongside X-Frame-Options. X-Content-Type-Options, Referrer-Policy, and Permissions-Policy restrict MIME sniffing, referrer disclosure, and selected browser capabilities. The current CSP does not restrict all script and style sources.
-- **Dependency security updates** — Next.js and its PostCSS dependency use patched versions addressing known vulnerabilities.
+- **HTTPS · Encryption in transit** — The production site redirects HTTP to HTTPS, and HSTS provided by the hosting platform, Vercel, tells browsers to keep using HTTPS.
+- **Dependency security updates** — Next.js and its PostCSS dependency use patched versions addressing known vulnerabilities. GitHub Dependabot alerts report newly disclosed dependency vulnerabilities.
+- **GitHub Secret Scanning · Credential leak prevention** — The repository is scanned for committed credentials, and pushes containing supported credential formats are blocked.
 
 ### Reporting a security issue
 
