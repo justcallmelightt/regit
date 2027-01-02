@@ -1,5 +1,7 @@
 import {createHmac, randomUUID, timingSafeEqual} from 'node:crypto';
 
+import {clientAddress, createRateLimiter} from '../../../lib/rate-limit.ts';
+import {visitRules} from '../../../lib/visit-limits.ts';
 import {visitorStorage} from '../../../lib/visitor-storage.ts';
 
 export const runtime = 'nodejs';
@@ -7,6 +9,8 @@ export const dynamic = 'force-dynamic';
 
 const headers = {'Cache-Control':'private, no-store'};
 const prefix = 'visits/';
+let limiter: ReturnType<typeof createRateLimiter> | undefined;
+const visitLimiter = () => limiter ??= createRateLimiter({namespace:'regit', env:process.env, rules:visitRules});
 
 export async function POST(request: Request) {
   if (request.headers.get('origin') !== new URL(request.url).origin) {
@@ -19,6 +23,10 @@ export async function POST(request: Request) {
   }
   const secret = process.env.REGIT_VISITOR_REPORT_KEY;
   if (!secret) return new Response(null, {status:503});
+  const limit = await visitLimiter().check(clientAddress(name => request.headers.get(name)));
+  if (!limit.allowed) {
+    return new Response(null, {status:429, headers:{...headers, 'Retry-After':String(limit.retryAfter)}});
+  }
   const day = new Date().toISOString().slice(0, 10);
   const browser = createHmac('sha256', secret).update(day + ':' + id).digest('hex');
   try {
