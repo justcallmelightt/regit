@@ -1,6 +1,16 @@
 'use client';
 
 import {useEffect} from 'react';
+import {Analytics, type BeforeSendEvent} from '@vercel/analytics/next';
+
+import {withoutQuery} from '@/lib/recap-link';
+
+// Recap addresses carry a GitHub username, which visit counts do not need.
+const dropQuery = (event: BeforeSendEvent) => ({...event, url: withoutQuery(event.url)});
+
+export function PageAnalytics() {
+  return <Analytics beforeSend={dropQuery}/>;
+}
 
 export function VisitorAnalytics() {
   useEffect(() => {

@@ -1,3 +1,4 @@
+import { isIOS } from '../lib/browser-handoff';
 import type { Identity } from '../lib/personal-recap';
 
 export const palettes: Record<Identity['id'], readonly [string, string, string]> = {
@@ -171,12 +172,26 @@ export async function saveRecapPoster(recap: import('../lib/demo').Recap, identi
   line(en ? identity.en : identity.ko, 407, 110);
   line(identity.evidence[en ? 1 : 0], 1450, 43, 550);
   line(recap.source === 'sample' ? (en ? 'SAMPLE DATA' : '샘플 데이터') : 'GitHub / Lightframe', 1810, 34);
+  await saveCanvas(canvas, `regit-${recap.username}-${recap.year}-${identity.id}.png`);
+}
+
+export async function saveCanvas(canvas: HTMLCanvasElement, filename: string) {
   const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('PNG unavailable');
+  // On iPhone and iPad a download lands in Files. The share sheet can save straight to Photos.
+  const files = [new File([blob], filename, {type: 'image/png'})];
+  if (isIOS(navigator.userAgent, navigator.maxTouchPoints) && navigator.canShare?.({files})) {
+    try {
+      await navigator.share({files});
+      return;
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+    }
+  }
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `regit-${recap.username}-${recap.year}-${identity.id}.png`;
+  link.download = filename;
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }

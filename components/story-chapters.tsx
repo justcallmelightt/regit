@@ -1,9 +1,10 @@
-import {useLayoutEffect, useRef, useState} from 'react';
+import {useLayoutEffect, useRef} from 'react';
 import {AnimatePresence, motion, useSpring, useTransform} from 'motion/react';
 import type {Recap} from '@/lib/demo';
 import {nextYearForecast, goalRates, type activityComparison} from '@/lib/story-moments';
 
 type ChapterProps = {en: boolean; reduce: boolean | null};
+export type Goal = {goal: string; direction: number};
 
 function reveal(reduce: boolean | null, delay = 0) {
   return {
@@ -89,9 +90,10 @@ function GoalCounter({value, direction, reduce}: {value: string; direction: numb
   );
 }
 
-export function NextChapter({recap, en, reduce}: ChapterProps & {recap: Recap}) {
+export function NextChapter({recap, en, reduce, goal: {goal, direction}, setGoal}: ChapterProps & {
+  recap: Recap; goal: Goal; setGoal: (goal: Goal) => void;
+}) {
   const forecast = nextYearForecast(recap.daily, recap.year);
-  const [{goal, direction}, setGoal] = useState({goal: '', direction: 1});
   const rates = goal ? goalRates(Number(goal), forecast) : null;
   const locale = en ? 'en-US' : 'ko-KR';
   const format = new Intl.NumberFormat(locale);
