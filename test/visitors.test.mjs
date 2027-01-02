@@ -38,3 +38,15 @@ test('records only a daily identifier and reads private aggregate counts', async
   assert.equal(response.headers.get('cache-control'), 'private, no-store');
   assert.deepEqual(await response.json(), {timezone:'UTC', daily:[{date:'2027-01-01', visitors:2, pageViews:3}]});
 });
+
+test('stops writing visits once a visitor is over the daily limit', async t => {
+  process.env.REGIT_VISITOR_REPORT_KEY = 'test-key';
+  t.mock.timers.enable({apis:['Date'], now:Date.UTC(2027, 5, 1)});
+  const put = t.mock.method(visitorStorage, 'put', async () => {});
+  const statuses = [];
+  for (let i = 0; i < 7; i++) statuses.push((await POST(visit(id))).status);
+  assert.deepEqual(statuses, [204, 204, 204, 204, 204, 429, 429]);
+  assert.equal(put.mock.callCount(), 5);
+  const blocked = await POST(visit(id));
+  assert.equal(blocked.headers.get('retry-after'), '86400');
+});
