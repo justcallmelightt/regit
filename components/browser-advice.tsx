@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 
 import {browserPlatform, chromeUrl} from '@/lib/browser-handoff';
-import {formPath} from '@/lib/recap-link';
+import {asHandoff, formPath} from '@/lib/recap-link';
 
 export function BrowserAdvice({username, year, en}: {username: string; year: number; en: boolean}) {
   const [platform, setPlatform] = useState<ReturnType<typeof browserPlatform>>();
@@ -24,7 +24,7 @@ export function BrowserAdvice({username, year, en}: {username: string; year: num
     <div className="browser-advice">
       <p>
         {en ? 'Best experienced in Google Chrome.' : 'Google Chrome에서 가장 쾌적합니다.'}{' '}
-        <a href={chromeUrl(href, platform)} onClick={() => setStep('opened')}>
+        <a href={chromeUrl(asHandoff(href), platform)} onClick={() => setStep('opened')}>
           {en ? 'Open in Chrome' : 'Chrome에서 열기'} <span aria-hidden="true">↗</span>
         </a>
       </p>

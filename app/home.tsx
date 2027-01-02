@@ -11,6 +11,8 @@ import {demo,identityPreviews,isIdentityPreview,days,months,type Recap} from '@/
 import {activityComparison} from '@/lib/story-moments';
 import {ChangeScene, NextChapter, type Goal} from '@/components/story-chapters';
 import {BrowserAdvice} from '@/components/browser-advice';
+import {HandoffNotice, type Handoff} from '@/components/handoff-notice';
+import {browserPlatform} from '@/lib/browser-handoff';
 import {pageMetadata} from '@/lib/page-metadata';
 import {homePath, recapPath, usernamePattern} from '@/lib/recap-link';
 type Scene='change'|'next'|'opening'|'contributions'|'rhythm'|'comeback'|'streak'|'languages'|'stack'|'repositories'|'type'|'final';
@@ -110,6 +112,7 @@ const saveIdentity=()=>void saveRecapPoster(recap,identity,en)
   .catch(()=>notify(en?'Could not save the image.':'이미지를 저장하지 못했습니다.'));
 const [goal,setGoal]=useState(noGoal);
 const [touch,setTouch]=useState(false);
+const [handoff,setHandoff]=useState<Handoff>();
 useEffect(()=>setTouch(Boolean(navigator.share)&&window.matchMedia('(pointer: coarse)').matches),[]);
 useEffect(()=>{document.documentElement.lang=locale;document.title=pageMetadata[locale].title},[locale]);
 
@@ -143,6 +146,7 @@ async function loadRecap(login:string,selectedYear:number,scene=0){
       throw new Error(en?(englishErrors[result.code]||'Could not load GitHub data.'):(result.error||'GitHub 데이터를 가져오지 못했습니다.'));
     }
     openRecap(result as Recap,scene);
+    return true;
   }catch(error){notify(error instanceof Error?error.message:(en?'Could not load GitHub data.':'GitHub 데이터를 가져오지 못했습니다.'))}
   finally{setLoading(false)}
 }
@@ -163,7 +167,12 @@ useEffect(()=>{
     // Filled in first, so a link that fails to load can be retried without typing.
     setUsername(login);
     if(years.includes(selectedYear)) setFormYear(selectedYear);
-    void loadRecap(login,selectedYear,scene);
+    // Android falls back to this same address when Chrome is missing, so check where it really opened.
+    const handedOff=params.get('from')==='browser'&&browserPlatform(navigator.userAgent,navigator.maxTouchPoints)==='chrome';
+    if(handedOff) setHandoff({username:login,year:selectedYear,ready:false});
+    void loadRecap(login,selectedYear,scene).then(loaded=>{
+      if(handedOff) setHandoff(loaded?{username:login,year:selectedYear,ready:true}:undefined);
+    });
   }
 },[]);
 
@@ -232,4 +241,4 @@ return <LayoutGroup id="regit-recap"><main lang={locale}>{!started?<div classNam
   </a>
 </section></>}</div></motion.section></AnimatePresence>
 {scenes[index]==='type' && identity.id==='world' && !reduce && <MiracleIntro key={index} en={en} />}
-<div className="story-controls"><button onClick={back} disabled={scenes[index]==='opening'} aria-label={en?'Previous scene':'이전 장면'}>←</button><span className="page-position"><Num key={index} value={index+1} pad={2} roll={index===0||scenes[index]==='streak'||index===scenes.length-1}/> <i>/</i> {String(scenes.length).padStart(2,'0')}</span><button onClick={advance} disabled={index===scenes.length-1} aria-label={en?'Next scene':'다음 장면'}>→</button></div><div className="drag-hint">{en?'Swipe or use arrow keys':'스와이프 또는 방향키로 이동'}</div></div>}{toast&&<div className="toast" role="status">{toast}</div>}</main></LayoutGroup>}
+<div className="story-controls"><button onClick={back} disabled={scenes[index]==='opening'} aria-label={en?'Previous scene':'이전 장면'}>←</button><span className="page-position"><Num key={index} value={index+1} pad={2} roll={index===0||scenes[index]==='streak'||index===scenes.length-1}/> <i>/</i> {String(scenes.length).padStart(2,'0')}</span><button onClick={advance} disabled={index===scenes.length-1} aria-label={en?'Next scene':'다음 장면'}>→</button></div><div className="drag-hint">{en?'Swipe or use arrow keys':'스와이프 또는 방향키로 이동'}</div></div>}<HandoffNotice handoff={handoff} en={en} onDone={()=>setHandoff(undefined)}/>{toast&&<div className="toast" role="status">{toast}</div>}</main></LayoutGroup>}

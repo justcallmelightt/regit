@@ -27,6 +27,13 @@ export function formPath(username: string, year: number, en: boolean) {
     : homePath(en);
 }
 
+// Marks a recap opened from another browser, so the page can say where it came from.
+export function asHandoff(href: string) {
+  const url = new URL(href);
+  if (url.searchParams.has('user')) url.searchParams.set('from', 'browser');
+  return url.href;
+}
+
 export function withoutQuery(href: string) {
   const url = new URL(href);
   url.search = '';

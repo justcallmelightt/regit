@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import {browserPlatform, chromeUrl, isIOS} from '../lib/browser-handoff.ts';
 import {demo, identityPreviews} from '../lib/demo.ts';
-import {formPath, recapPath, withoutQuery} from '../lib/recap-link.ts';
+import {asHandoff, formPath, recapPath, withoutQuery} from '../lib/recap-link.ts';
 
 const link = 'https://regit0.vercel.app/en?user=octocat&year=2026';
 
@@ -42,4 +42,9 @@ test('keeps the recap, year and language in the address', () => {
 
 test('removes the username before an address reaches analytics', () => {
   assert.equal(withoutQuery(`${link}#top`), 'https://regit0.vercel.app/en');
+});
+
+test('marks a handoff only when a recap was entered', () => {
+  assert.equal(asHandoff(link), `${link}&from=browser`);
+  assert.equal(asHandoff('https://regit0.vercel.app/en'), 'https://regit0.vercel.app/en');
 });
